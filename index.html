@@ -1,925 +1,577 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vimox Shah - AI-native engineering systems</title>
+<meta name="description" content="I build systems where AI agents do real engineering work: deterministic code intelligence, a fleet-wide ontology, and MCP tooling for spec-driven SDLC.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="canonical" href="https://vimoxshah.github.io/">
+<link rel="preload" as="image" href="img/vimox.png">
 
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="google-site-verification" content="tp3wd5Lr9z5lb3_estIQ-z_bQDArbsAIOXkbKuNAQXE" />
-	<meta name="google-site-verification" content="9Fj1bGI64s7SnJb937q6a7OMUvV4vCeA52H6C7FeO1c" />
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-  	<meta name="description" content="Vimox Shah, Computer Science Undergraduate at Dharmsinh Desai Univerity, Nadiad. " />
-  	<meta name="keywords" content="vimox shah, web, ddu, ddit, developer, java, android developer in surat,nosql,vimox,shah,vmoksh,android, dharmsinh desai, gujarat, nadiad, big data developer in gujarat, surat, hadoop developer in surat,hadoop,hive,hbase,mongodb developer in surat,bigdata,datascience" />
-  	<meta name="author" content="Vimox Shah" />
-	<meta name="twitter:dnt" content="on">
-    <title>Vimox S Shah | CS Undergraduate</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vimox Shah - AI-native engineering systems">
+<meta property="og:description" content="Deterministic code intelligence, a fleet-wide ontology, and MCP tooling for spec-driven SDLC.">
+<meta property="og:url" content="https://vimoxshah.github.io/">
+<meta property="og:image" content="https://vimoxshah.github.io/img/vimox.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@Vimox_shah">
 
-    <!-- Bootstrap Core CSS - Uses Bootswatch Flatly Theme: http://bootswatch.com/flatly/ -->
-	<link rel="icon" 
-      type="image/png" href="favicon.ico">
-	<link rel="icon" 
-      type="image/png" href="favicon.png">
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-	<link rel="canonical" href="https://vimoxshah.azurewebsites.net/index.html" />
-    <!-- Custom CSS -->
-    <link href="css/freelancer.css" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Vimox Shah",
+  "url": "https://vimoxshah.github.io/",
+  "image": "https://vimoxshah.github.io/img/vimox.png",
+  "jobTitle": "Platform and AI Systems Engineer",
+  "worksFor": { "@type": "Organization", "name": "Genea" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressCountry": "IN" },
+  "sameAs": [
+    "https://github.com/vimoxshah",
+    "https://www.linkedin.com/in/vimoxshah/",
+    "https://www.twitter.com/Vimox_shah"
+  ]
+}
+</script>
 
-    <!-- Custom Fonts -->
-    <link href="font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<style>
+/* ==========================================================================
+   Tokens. One accent (emerald), one radius (6px), one warm-neutral family.
+   Dual theme: follows prefers-color-scheme, overridable via [data-theme].
+   ========================================================================== */
+:root{
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
+  --r: 6px;
+  --maxw: 1180px;
+  --gut: clamp(1.25rem, 4vw, 3rem);
+  --ease: cubic-bezier(.16,1,.3,1);
 
-	<script>
-	  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-	  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-	  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+  /* Dark is the base declaration. A light system preference overrides it
+     below, and the nav toggle overrides both by setting [data-theme]. */
+  --bg:      #0d0d0f;
+  --bg-2:    #15151a;
+  --bg-3:    #1b1b21;
+  --fg:      #f3f3f0;
+  --fg-2:    #a6a6b0;
+  --fg-3:    #82828d;
+  --line:    #26262d;
+  --line-2:  #33333c;
+  --accent:  #34d399;
+  --accent-ink: #08120e;
+  --accent-wash: rgba(52,211,153,.10);
+  --plate:   #f7f7f5;   /* light plate: the authored SVG figures are light-on-white */
+  --shadow:  0 18px 44px rgba(0,0,0,.42);
+}
+:root[data-theme="light"]{
+  --bg:      #fbfbf9;
+  --bg-2:    #f3f3f0;
+  --bg-3:    #ecece8;
+  --fg:      #17171a;
+  --fg-2:    #52525b;
+  --fg-3:    #6b6b74;
+  --line:    #e3e3de;
+  --line-2:  #d3d3cd;
+  --accent:  #0b7a5c;
+  --accent-ink: #ffffff;
+  --accent-wash: rgba(11,122,92,.08);
+  --plate:   #ffffff;
+  --shadow:  0 18px 44px rgba(20,20,25,.10);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme]){
+    --bg:#fbfbf9; --bg-2:#f3f3f0; --bg-3:#ecece8;
+    --fg:#17171a; --fg-2:#52525b; --fg-3:#6b6b74;
+    --line:#e3e3de; --line-2:#d3d3cd;
+    --accent:#0b7a5c; --accent-ink:#fff; --accent-wash:rgba(11,122,92,.08);
+    --plate:#fff; --shadow:0 18px 44px rgba(20,20,25,.10);
+  }
+}
 
-	  ga('create', 'UA-84371417-1', 'auto');
-	  ga('send', 'pageview');
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:var(--sans); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+img,svg{max-width:100%; height:auto; display:block}
+a{color:inherit}
+h1,h2,h3{margin:0; font-weight:600; letter-spacing:-.022em; line-height:1.14}
+p{margin:0}
+::selection{background:var(--accent); color:var(--accent-ink)}
+:where(a,button):focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:3px}
 
-	</script>
+.wrap{max-width:var(--maxw); margin-inline:auto; padding-inline:var(--gut)}
+/* Clipped rather than pushed offscreen, so it can never widen the layout. */
+.skip{
+  position:fixed; left:1rem; top:1rem; z-index:100;
+  background:var(--accent); color:var(--accent-ink);
+  padding:.7rem 1.1rem; border-radius:var(--r); font-weight:600; text-decoration:none;
+  clip-path:inset(50%); width:1px; height:1px; overflow:hidden; white-space:nowrap;
+}
+.skip:focus{clip-path:none; width:auto; height:auto; overflow:visible}
+.mono{font-family:var(--mono); font-variant-ligatures:none}
 
+/* ---------- nav : one line, 64px ------------------------------------- */
+.nav{
+  position:sticky; top:0; z-index:40; height:64px;
+  display:flex; align-items:center;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+@supports (backdrop-filter:blur(12px)){
+  .nav{background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px)}
+}
+.nav .wrap{display:flex; align-items:center; gap:1.5rem; width:100%}
+.brand{
+  font-family:var(--mono); font-size:.9rem; font-weight:600;
+  letter-spacing:-.01em; text-decoration:none; white-space:nowrap;
+}
+.brand b{color:var(--accent); font-weight:600}
+.nav nav{margin-left:auto; display:flex; align-items:center; gap:1.4rem}
+.nav nav a{
+  font-size:.86rem; color:var(--fg-2); text-decoration:none;
+  white-space:nowrap; transition:color .2s var(--ease);
+}
+.nav nav a:hover{color:var(--fg)}
+.themer{
+  display:grid; place-items:center; width:34px; height:34px; flex:none;
+  background:transparent; border:1px solid var(--line-2); border-radius:var(--r);
+  color:var(--fg-2); cursor:pointer; padding:0;
+  transition:color .2s var(--ease), border-color .2s var(--ease);
+}
+.themer:hover{color:var(--fg); border-color:var(--fg-3)}
+.themer svg{width:16px; height:16px}
+.themer .sun{display:none}
+:root[data-theme="light"] .themer .sun{display:block}
+:root[data-theme="light"] .themer .moon{display:none}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme]) .themer .sun{display:block}
+  :root:not([data-theme]) .themer .moon{display:none}
+}
+@media (max-width:680px){ .nav nav a[data-opt]{display:none} }
 
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
+/* ---------- section rhythm ------------------------------------------- */
+section{padding-block:clamp(4rem,9vw,7rem)}
+.head h2{font-size:clamp(1.6rem,3.6vw,2.35rem); max-width:34ch; margin-bottom:.9rem}
+.lede{color:var(--fg-2); max-width:62ch; font-size:1.02rem}
 
+/* ---------- hero : asymmetric split --------------------------------- */
+.hero{padding-top:clamp(3rem,7vw,5rem); padding-bottom:clamp(3.5rem,8vw,6rem)}
+.hero .grid{display:grid; gap:clamp(2.5rem,5vw,4.5rem); grid-template-columns:1fr; align-items:center}
+@media (min-width:900px){ .hero .grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)} }
+.hero h1{font-size:clamp(2.05rem,5.3vw,3.5rem); letter-spacing:-.032em; max-width:24ch}
+.hero h1 .em{color:var(--accent)}
+.hero .lede{margin-top:1.35rem; font-size:clamp(1rem,1.6vw,1.12rem)}
+.cta{display:flex; flex-wrap:wrap; gap:.75rem; margin-top:2rem}
+.btn{
+  display:inline-flex; align-items:center; gap:.5rem;
+  padding:.72rem 1.15rem; border-radius:var(--r);
+  font-size:.92rem; font-weight:600; text-decoration:none; white-space:nowrap;
+  border:1px solid transparent; cursor:pointer;
+  transition:transform .18s var(--ease), background .2s var(--ease), border-color .2s var(--ease);
+}
+.btn-primary{background:var(--accent); color:var(--accent-ink)}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-primary:active{transform:scale(.98)}
+.btn-ghost{border-color:var(--line-2); color:var(--fg)}
+.btn-ghost:hover{border-color:var(--fg-3); background:var(--bg-2); transform:translateY(-1px)}
+.btn-ghost:active{transform:scale(.98)}
+
+.portrait{position:relative; width:min(255px,60vw); margin-inline:auto}
+.portrait img{
+  border-radius:var(--r); border:1px solid var(--line-2);
+  background:var(--bg-2); box-shadow:var(--shadow);
+}
+.portrait::after{
+  content:""; position:absolute; inset:auto 0 -1px 0; height:2px;
+  background:var(--accent); border-radius:0 0 var(--r) var(--r);
+}
+@media (min-width:900px){ .portrait{margin-inline:0 auto} }
+
+/* ---------- thesis : full-width editorial statement ------------------ */
+.thesis{background:var(--bg-2); border-block:1px solid var(--line)}
+.thesis blockquote{
+  margin:0; font-size:clamp(1.35rem,3.2vw,2.05rem);
+  font-weight:500; letter-spacing:-.024em; line-height:1.28; max-width:31ch;
+}
+.thesis .after{margin-top:1.5rem; color:var(--fg-2); max-width:58ch; font-size:1.02rem}
+.thesis .rule{width:44px; height:2px; background:var(--accent); margin-bottom:1.75rem}
+
+/* ---------- bento : 6 cells, 3 col-units per row -------------------- */
+.bento{
+  display:grid; gap:1px; background:var(--line);
+  border:1px solid var(--line); border-radius:var(--r);
+  overflow:hidden; margin-top:2.75rem;
+}
+@media (min-width:880px){ .bento{grid-template-columns:repeat(3,1fr)} }
+.cell{
+  background:var(--bg); padding:clamp(1.4rem,2.6vw,2rem);
+  display:flex; flex-direction:column; gap:.6rem; min-width:0;
+}
+@media (min-width:880px){ .cell.w2{grid-column:span 2} }
+.cell h3{font-size:1.03rem; letter-spacing:-.012em}
+.cell p{color:var(--fg-2); font-size:.93rem}
+.stat{
+  font-family:var(--mono); font-size:clamp(1.9rem,4.2vw,2.65rem);
+  font-weight:600; letter-spacing:-.04em; line-height:1; color:var(--accent);
+}
+.stat small{font-size:.4em; letter-spacing:0; color:var(--fg-3); font-weight:500; margin-left:.5em}
+.cell.tint{background:linear-gradient(150deg,var(--accent-wash),transparent 62%),var(--bg)}
+.plate{
+  background:var(--plate); border:1px solid var(--line-2);
+  border-radius:var(--r); padding:.75rem; margin-top:auto;
+}
+.plate img{border-radius:2px}
+
+/* ---------- open source : featured + pair ---------------------------- */
+.feature{
+  display:grid; gap:clamp(1.75rem,3.5vw,3rem);
+  grid-template-columns:1fr; align-items:center; margin-top:2.75rem;
+  padding:clamp(1.4rem,2.8vw,2rem);
+  border:1px solid var(--line); border-radius:var(--r); background:var(--bg-2);
+}
+@media (min-width:900px){ .feature{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)} }
+.shot{border:1px solid var(--line-2); border-radius:var(--r); overflow:hidden; background:var(--bg-3)}
+.repo-h{display:flex; align-items:baseline; gap:.6rem; flex-wrap:wrap}
+.repo-h h3{font-family:var(--mono); font-size:1.02rem; letter-spacing:-.02em; word-break:break-word}
+.stars{font-size:.78rem; color:var(--fg-3); white-space:nowrap}
+.feature p{color:var(--fg-2); margin-top:.8rem; max-width:52ch}
+.tags{display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1.1rem}
+.tag{
+  font-family:var(--mono); font-size:.73rem; color:var(--fg-2);
+  border:1px solid var(--line-2); border-radius:var(--r); padding:.25rem .5rem;
+}
+.pair{display:grid; gap:1.25rem; grid-template-columns:1fr; margin-top:1.25rem}
+@media (min-width:760px){ .pair{grid-template-columns:1fr 1fr} }
+.card{
+  border:1px solid var(--line); border-radius:var(--r); background:var(--bg-2);
+  padding:clamp(1.25rem,2.4vw,1.6rem); display:flex; flex-direction:column; gap:.8rem;
+  transition:border-color .2s var(--ease), transform .2s var(--ease);
+}
+.card:hover{border-color:var(--fg-3); transform:translateY(-2px)}
+.card p{color:var(--fg-2); font-size:.93rem}
+.repo-link{
+  margin-top:1.1rem; font-size:.88rem; font-weight:600; color:var(--accent);
+  text-decoration:none; display:inline-flex; align-items:center; gap:.35rem;
+  align-self:flex-start;
+}
+.repo-link:hover{text-decoration:underline; text-underline-offset:3px}
+.repo-link svg{width:13px; height:13px}
+
+/* ---------- stack band ---------------------------------------------- */
+.band{background:var(--bg-2); border-block:1px solid var(--line); padding-block:clamp(2.75rem,5vw,3.75rem)}
+.band .row{display:flex; flex-wrap:wrap; align-items:center; gap:.9rem 2.5rem}
+.band h2{font-size:1.02rem; letter-spacing:-.012em; white-space:nowrap}
+.chips{display:flex; flex-wrap:wrap; gap:.45rem}
+.chip{
+  font-family:var(--mono); font-size:.79rem; color:var(--fg-2);
+  border:1px solid var(--line-2); border-radius:var(--r);
+  padding:.32rem .6rem; background:var(--bg);
+}
+.band .note{color:var(--fg-2); font-size:.88rem; margin-top:1.6rem; max-width:62ch}
+.band .note a{color:var(--fg); text-decoration:underline; text-underline-offset:2px}
+.band .note a:hover{color:var(--accent)}
+
+/* ---------- contact + footer ---------------------------------------- */
+.contact h2{font-size:clamp(1.7rem,3.8vw,2.5rem); max-width:26ch}
+.contact .lede{margin-top:1rem}
+.links{display:flex; flex-wrap:wrap; gap:.65rem; margin-top:2rem}
+.links a{
+  display:inline-flex; align-items:center; gap:.5rem;
+  font-size:.9rem; font-weight:500; text-decoration:none;
+  border:1px solid var(--line-2); border-radius:var(--r); padding:.6rem .95rem;
+  color:var(--fg);
+  transition:border-color .2s var(--ease), background .2s var(--ease), transform .18s var(--ease);
+}
+.links a:hover{border-color:var(--fg-3); background:var(--bg-2); transform:translateY(-1px)}
+.links a:active{transform:scale(.98)}
+.links svg{width:15px; height:15px; flex:none}
+footer{border-top:1px solid var(--line); padding-block:2.25rem}
+footer .row{display:flex; flex-wrap:wrap; gap:.6rem 1.5rem; align-items:baseline; justify-content:space-between}
+footer p{font-size:.84rem; color:var(--fg-3)}
+
+/* ---------- motion : MOTION_INTENSITY 4 -----------------------------
+   Gated on .js so a script failure can never leave content invisible. */
+@media (prefers-reduced-motion: no-preference){
+  .js .rv{opacity:0; transform:translateY(18px); transition:opacity .6s var(--ease), transform .6s var(--ease)}
+  .js .rv.in{opacity:1; transform:none}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important}
+}
+</style>
 </head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-<body oncontextmenu="return false" id="page-top"  onload="showPage()" style="margin:0;" class="index">
-
-
-
-    <!-- Navigation -->
-	
-    <nav class="navbar navbar-default navbar-fixed-top">
-
-        <div class="container">
-
-            <!-- Brand and toggle get grouped for better mobile display -->
-            <div class="navbar-header page-scroll">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="#page-top">Vimox S Shah
-				              <p><font size="2.75em" ><pre> Chasing the Yellow Elephant </pre>
-				               </font>
-							   </p>
-                </a>
-
-            </div>
-
-            <!-- Collect the nav links, forms, and other content for toggling -->
-            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-                <ul class="nav navbar-nav navbar-right">
-                    <li class="hidden">
-                        <a href="#page-top"></a>
-                    </li>
-                    <li class="page-scroll">
-                        <a href="https://github.com/vimoxshah" target="_blank">Github</a>
-                    </li>
-					 <li class="page-scroll">
-                        <a href="#portfolio">Projects</a>
-                    </li>
-
-                    <li class="page-scroll">
-                        <a href="#achievement">Achievement</a>
-                    </li>
-
-                    <li class="page-scroll">
-                        <a href="mailto:vmoksh_shah179@hotmail.com" target="_blank">Contact</a>
-                    </li>
-                </ul>
-            </div>
-            <!-- /.navbar-collapse -->
-        </div>
-        <!-- /.container-fluid -->
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">vimox<b>.</b>shah</a>
+    <nav>
+      <a href="#approach" data-opt>Approach</a>
+      <a href="#build" data-opt>What I build</a>
+      <a href="#open-source">Open source</a>
+      <a href="#contact">Contact</a>
+      <button class="themer" id="themer" type="button" aria-label="Switch colour theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      </button>
     </nav>
-	
-
-    <!-- Header -->
-    <header>
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <img class="img-responsive" src="img/my1.jpg" alt="">
-                    <div class="intro-text">
-                        <span class="name">Hi, I'm <strong>Vimox Shah</strong></span>
-                        <hr class="star-light">
-
-                        <span class="skills">Undergraduate <b>Computer Engineer</b> &nbsp | &nbsp  <strong>  Final Year (2013-2017)</strong><br>
-							                     My area of Interests are <b>Big Data</b>, <b>Data Analytics</b> and  <b> Machine Learning</b> <br />
-                        <font size="10">“Data is the new science. Big Data holds the answers.” </font>
-	                     </span>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-
-
-
-    <!-- Portfolio Grid Section -->
-       <section id="portfolio">
-         <div class="container">
-                      <div class="row">
-                          <div class="col-lg-12 text-center">
-                              <h2>Projects</h2>
-                              <hr class="star-primary">
-                          </div>
-						</div>  
-						  <div class="row">
-							<div class="col-sm-4 portfolio-item">
-							
-								<a href="#portfolioModal1" class="portfolio-link" data-toggle="modal">
-									<div class="caption">
-										<div class="caption-content">
-												  
-										</div>
-									</div>
-									<img src="img/portfolio/IR1.png" class="img-responsive" alt="">
-								</a>
-							</div>
-							
-							<div class="col-sm-4 portfolio-item">
-								<a href="#portfolioModal2" class="portfolio-link" data-toggle="modal">
-									<div class="caption">
-										<div class="caption-content">
-												
-										</div>
-									</div>
-									<img src="img/portfolio/s.png" class="img-responsive" alt="">
-								</a>
-								
-							</div>
-							<div class="col-sm-4 portfolio-item">
-								<a href="#portfolioModal3" class="portfolio-link" data-toggle="modal">
-									<div class="caption">
-										<div class="caption-content">
-												 
-										</div>
-									</div>
-									<img src="img/portfolio/an.png" class="img-responsive" alt="">
-								</a>
-								
-							</div>
-						</div>
-						<br/>
-						<br/>
-						  <div class="row">
-							<div class="col-sm-4 portfolio-item">
-							
-								<a href="#portfolioModal10" class="portfolio-link" data-toggle="modal">
-									<div class="caption">
-										<div class="caption-content">
-												  
-										</div>
-									</div>
-									<img src="img/portfolio/scrap.png" class="img-responsive" alt="">
-								</a>
-							</div>
-							
-							<div class="col-sm-4 portfolio-item">
-								<a href="#portfolioModal11" class="portfolio-link" data-toggle="modal">
-									<div class="caption">
-										<div class="caption-content">
-												
-										</div>
-									</div>
-									<img src="img/portfolio/pms.png" class="img-responsive" alt="">
-								</a>
-								
-							</div>
-							<div class="col-sm-4 portfolio-item">
-								<a href="#portfolioModal12" class="portfolio-link" data-toggle="modal">
-									<div class="caption">
-										<div class="caption-content">
-												 
-										</div>
-									</div>
-									<img src="img/portfolio/stumbleupon.png" class="img-responsive" alt="">
-								</a>
-								
-							</div>
-						</div>
-					
-		</div>	
-				
-</section>
-		
-              
-
-       <section id="achievement">
-                    
-                    <div class="container">
-                      <div class="row">
-                          <div class="col-lg-12 text-center">
-                              <h2>Achievement</h2>
-                              <hr class="star-primary">
-                          </div>
-						</div>  
-						  <div class="row">
-							<div class="col-sm-4 portfolio-item">
-							
-								<a href="#portfolioModal4" class="portfolio-link" data-toggle="modal">
-									<div class="caption">
-										<div class="caption-content">
-												  <i class="fa fa-search-plus fa-3x"></i>
-										</div>
-									</div>
-									<img src="img/portfolio/vc.png" class="img-responsive" alt="">
-								</a>
-							</div>
-							
-							<div class="col-sm-4 portfolio-item">
-								<a href="#portfolioModal5" class="portfolio-link" data-toggle="modal">
-									<div class="caption">
-										<div class="caption-content">
-												  <i class="fa fa-search-plus fa-3x"></i>
-										</div>
-									</div>
-									<img src="img/portfolio/vm.png" class="img-responsive" alt="">
-								</a>
-								
-							</div>
-							<div class="col-sm-4 portfolio-item">
-								<a href="#portfolioModal6" class="portfolio-link" data-toggle="modal">
-									<div class="caption">
-										<div class="caption-content">
-												  <i class="fa fa-search-plus fa-3x"></i>
-										</div>
-									</div>
-									<img src="img/portfolio/ml.png" class="img-responsive" alt="">
-								</a>
-								
-							</div>
-						</div>
-						<br/>
-						<div class="row">
-							<div class="col-sm-4 portfolio-item">
-							
-								<a href="#portfolioModal7" class="portfolio-link" data-toggle="modal">
-									<div class="caption">
-										<div class="caption-content">
-												  <i class="fa fa-search-plus fa-3x"></i>
-										</div>
-									</div>
-									<img src="img/portfolio/ds.png" class="img-responsive" alt="">
-								</a>
-							</div>
-							
-							<div class="col-sm-4 portfolio-item">
-								<a href="#portfolioModal8" class="portfolio-link" data-toggle="modal">
-									<div class="caption">
-										<div class="caption-content">
-												  <i class="fa fa-search-plus fa-3x"></i>
-										</div>
-									</div>
-									<img src="img/portfolio/ts.png" class="img-responsive" alt="">
-								</a>
-								
-							</div>
-							
-							<div class="col-sm-4 portfolio-item">
-								<a href="#portfolioModal13" class="portfolio-link" data-toggle="modal">
-									<div class="caption">
-										<div class="caption-content">
-												  <i class="fa fa-search-plus fa-3x"></i>
-										</div>
-									</div>
-									<img src="img/portfolio/graph.png" class="img-responsive" alt="">
-								</a>
-								
-							</div>
-							
-						</div>	
-                           
-						<style>
-							hr { 
-							  border: 0; 
-							  height: 30px; 
-							  border-style: solid; 
-							  border-color: #8c8c8c; 
-							  border-width: 1px 0 0 0; 
-							  border-radius: 20px; 
-							} 
-							hr:before { 
-							  display: block; 
-							  content: ""; 
-							  height: 30px; 
-							  margin-top: -31px; 
-							  border-style: solid; 
-							  border-color: #8c8c8c; 
-							  border-width: 0 0 1px 0; 
-							  border-radius: 20px; 
-							}
-
-							</style>
-							<hr>
-						   <div class="row">
-						   <center>
-							<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="a252f470-fb15-451b-b7e5-f68c5b8fe88c"></div>
-                            <script type="text/javascript">
-                              (function() {
-                                var s = document.createElement('script');
-                                s.type = 'text/javascript';
-                                s.async = true;
-                                s.src = '//www.youracclaim.com/assets/utilities/embed.js';
-                                var o = document.getElementsByTagName('script')[0];
-                                o.parentNode.insertBefore(s, o);
-                                })();
-                            </script>
-							&nbsp &nbsp
-                            <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="7cb70d15-9e46-4f3a-ad4d-71c23dd0bf84"></div>
-                            <script type="text/javascript">
-                              (function() {
-                                var s = document.createElement('script');
-                                s.type = 'text/javascript';
-                                s.async = true;
-                                s.src = '//www.youracclaim.com/assets/utilities/embed.js';
-                                var o = document.getElementsByTagName('script')[0];
-                                o.parentNode.insertBefore(s, o);
-                                })();
-                            </script>
-							&nbsp &nbsp
-                            <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="5d6c7655-1b06-4911-b396-6cd44e341daa"></div>
-                            <script type="text/javascript">
-                              (function() {
-                                var s = document.createElement('script');
-                                s.type = 'text/javascript';
-                                s.async = true;
-                                s.src = '//www.youracclaim.com/assets/utilities/embed.js';
-                                var o = document.getElementsByTagName('script')[0];
-                                o.parentNode.insertBefore(s, o);
-                                })();
-                            </script>
-							&nbsp &nbsp
-                            <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="9f773aa8-0929-41f2-a4be-f2d978037b8f"></div>
-                            <script type="text/javascript">
-                              (function() {
-                                var s = document.createElement('script');
-                                s.type = 'text/javascript';
-                                s.async = true;
-                                s.src = '//www.youracclaim.com/assets/utilities/embed.js';
-                                var o = document.getElementsByTagName('script')[0];
-                                o.parentNode.insertBefore(s, o);
-                                })();
-                            </script>
-							&nbsp &nbsp 
-                            <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="a377335f-c4a5-4426-8a34-2907e2793f66"></div>
-                            <script type="text/javascript">
-                              (function() {
-                                var s = document.createElement('script');
-                                s.type = 'text/javascript';
-                                s.async = true;
-                                s.src = '//www.youracclaim.com/assets/utilities/embed.js';
-                                var o = document.getElementsByTagName('script')[0];
-                                o.parentNode.insertBefore(s, o);
-                                })();
-                            </script>
-							&nbsp &nbsp 
-							  <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="226237a3-b9a9-453a-85e1-2243f9502ecd"></div>
-								  <script type="text/javascript">
-									(function() {
-									  var s = document.createElement('script');
-									  s.type = 'text/javascript';
-									  s.async = true;
-									  s.src = '//cdn.youracclaim.com/assets/utilities/embed.js';
-									  var o = document.getElementsByTagName('script')[0];
-									  o.parentNode.insertBefore(s, o);
-									  })();
-								  </script>
-								 <br/>
-								
-								<a href="https://www.youracclaim.com/users/vimox-shah" target="_blank"> View All Badges </a>
-
-						</center>
-
-                      </div>
-					
-                  
-				</div>
-				 
-                </section>
-     
-	   
-	   
-	   
-
-  
-  
-    <!-- Footer -->
-	
-        
-    <footer class="text-center">
-        <div class="footer-above">
-            <div class="container">
-                <div class="row">
-                    <div class="footer-col col-md-4">
-                        <h3>Location</h3>
-                        <p>Near Majuragate
-						<br>Surat-395001
-						<br>Gujarat, India</p>
-                    </div>
-                    <div class="footer-col col-md-4">
-                        <h3>Around the Web</h3>
-                        <ul class="list-inline">
-                            <li>
-                                <a href="https://www.facebook.com/vimox.shah" target="_blank" class="btn-social btn-outline"><i class="fa fa-fw fa-facebook"></i></a>
-                            </li>
-                            <li>
-                                <a href="https://plus.google.com/+VimoxShah179" target="_blank"  class="btn-social btn-outline"><i class="fa fa-fw fa-google-plus"></i></a>
-                            </li>
-                            <li>
-                                <a href="https://twitter.com/Vimox_shah" target="_blank" class="btn-social btn-outline"><i class="fa fa-fw fa-twitter"></i></a>
-                            </li>
-                            <li>
-                                <a href="https://in.linkedin.com/in/vimoxshah" target="_blank" class="btn-social btn-outline"><i class="fa fa-fw fa-linkedin"></i></a>
-                            </li>
-
-                        </ul>
-                    </div>
-					 <div class="footer-col col-md-4">
-                        
-							<a class="twitter-timeline" data-width="300" data-height="200" data-dnt="true" data-link-color="#2B7BB9" href="https://twitter.com/Vimox_shah">Tweets by Vimox_shah</a> <script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-        <div class="footer-below">
-		
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12">
-                       © Vimox Shah | Design : <a href="http://jekyllthemes.io/">jelkyllThemes
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scroll to Top Button (Only visible on small and extra-small screen sizes) -->
-  <div class="scroll-top page-scroll hidden-sm hidden-xs hidden-lg hidden-md">
-        <a class="btn btn-primary" href="#page-top">
-            <i class="fa fa-chevron-up"></i>
-        </a>
   </div>
-	
-	 <!-- Portfolio Modals -->
-	 <div class="portfolio-modal modal fade" id="portfolioModal1" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Information Retrieval System from Wikipedia Dataset</h2>
-                            <hr class="star-primary">
-                            <img src="img/portfolio/IR1.png" class="img-responsive img-centered" alt="">
-                            <p><a href=""></a>Information Retrieval System from Wikipedia Dataset developed on top of Hadoop EcoSystem.It is just like Mini Search Engine. </p>
-                            <ul class="list-inline item-details">
-                              <li>Technology Used:
-                                    <strong> JavaEE, Hadoop, HBase, Oozie</a>
-                                    </strong>
-                                </li>
-                                <li>Year:
-                                    <strong>April, 2016</a>
-                                    </strong>
-                                </li>
-                                <li>Team Members:
-                                    <strong>2</a>
-                                    </strong>
-                                </li>
-									
-                            </ul>
-							
-							<li>For More Info:
-									<strong><a href="https://github.com/vimoxshah/information-retrieval-from-wikipedia-dataset" target="_blank">Github</a></strong>
-							</li>
-							<br/>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ===== hero : asymmetric split ===== -->
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <h1>I build systems where AI agents do <span class="em">real</span> engineering work.</h1>
+      <p class="lede">Deterministic code intelligence, a fleet-wide ontology, and MCP tooling for spec-driven SDLC. Platform engineering at Genea.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#open-source">View open source</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="img/vimox.png" width="400" height="400" alt="Portrait of Vimox Shah" fetchpriority="high" decoding="async">
+    </div>
+  </div>
+</section>
+
+<!-- ===== thesis : full-width editorial statement ===== -->
+<section class="thesis" id="approach">
+  <div class="wrap">
+    <div class="rv">
+      <div class="rule"></div>
+      <blockquote>Agents fail on missing context, not missing intelligence.</blockquote>
+      <p class="after">So I stopped asking models to guess at a codebase and started handing them ground truth: a queryable graph of what the system actually is, answered in milliseconds with no model in the loop. Retrieval that is deterministic and verifiable beats retrieval that is merely plausible.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== what I build : bento, 6 cells, 3 col-units per row ===== -->
+<section id="build">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>What I build</h2>
+      <p class="lede">Infrastructure that makes autonomous engineering work repeatable rather than lucky.</p>
     </div>
 
-	
-	 <div class="portfolio-modal modal fade" id="portfolioModal2" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Twitter Sentiment Analysis</h2>
-                            <hr class="star-primary">
-                            <img src="img/portfolio/s.png" class="img-responsive img-centered" alt="">
-                            <p> <a href=""></a>Using Twitter Streaming API and Apache Storm I fetched Live Tweets from U.S Region and after processing it I created Visualization of which states of U.S. are happy and which are not.  </p>
-                            <ul class="list-inline item-details">
-                              <li>Technology Used:
-                                       <strong>Java, Apache Storm, Bing Map API, Twitter Streaming API, D3.js, Highcharts</a>
-                                    </strong>
-                                </li>
-                                <li>Year:
-                                    <strong>May, 2016</a>
-                                    </strong>
-                                </li>
-                                <li>Team Members:
-                                    <strong>1</a>
-                                    </strong>
-                                </li>
-									
-                            </ul>
-							
-							<li>For More Info:
-									<strong><a href="https://github.com/vimoxshah/StormU.S.TweetsSentimentD3-Highchart" target="_blank">Github</a></strong>
-							</li>
-							<br/>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-	
-	<div class="portfolio-modal modal fade" id="portfolioModal3" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Felicific 2016 Android App</h2>
-                            <hr class="star-primary">
-                            <img src="img/portfolio/an.png" class="img-responsive img-centered" alt="">
-                            <p> <a href=""></a>University's Techno-Cultural Festival's Android Application.</p>
-                            <ul class="list-inline item-details">
-                              <li>Technology Used:
-                                       <strong>Android Material Design, Card-View, Recycler-View, RESTful API </strong>
-                                    </strong>
-                                </li>
-                                <li>Year:
-                                    <strong>March, 2016</a>
-                                    </strong>
-                                </li>
-                                <li>Team Members:
-                                    <strong>2</a>
-                                    </strong>
-                                </li>
-									
-                            </ul>
-							
-							<li>For More Info:
-									<strong><a href="https://github.com/vimoxshah/Felicific16-App" target="_blank">Github</a></strong>
-							</li>
-							<br/>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-	
-	 <div class="portfolio-modal modal fade" id="portfolioModal10" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Python Web Scaping</h2>
-                            <hr class="star-primary">
-                            <img src="img/portfolio/scrap.png" class="img-responsive img-centered" alt="">
-                            <p> <a href=""></a>Some python web scraping and automation script developed with beautifulsoup, a HTML DOM parser Library.</p>
-                            <ul class="list-inline item-details">
-                              <li>Technology Used:
-                                       <strong>Python, Beautiful Soup Library</a>
-                                    </strong>
-                                </li>
-                                <li>Year:
-                                    <strong>June, 2016</a>
-                                    </strong>
-                                </li>
-                                <li>Team Members:
-                                    <strong>1</a>
-                                    </strong>
-                                </li>
-									
-                            </ul>
-							
-							<li>For More Info:
-									<strong><a href="https://github.com/vimoxshah/python-scripts" target="_blank">Github</a></strong>
-							</li>
-							<br/>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-	
-	 <div class="portfolio-modal modal fade" id="portfolioModal11" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Payroll Management System</h2>
-                            <hr class="star-primary">
-                            <img src="img/portfolio/pms.png" class="img-responsive img-centered" alt="">
-                            <p><a href=""></a>Payroll System Application is  for standalone System(Desktop Application).This Payroll system is work for only admin(manager of organization) users.Admin can add,remove all emplyee basic details,can add job,salary,work deatils.
-S/W provides Basic Payroll management,Incentives,Deduction like nice features.
-System also provides Leave management,Print Pay-Slip and Report Generation Features.
-You can also search employee using employee id. </p>
-                            <ul class="list-inline item-details">
-                              <li>Technology Used:
-                                    <strong> Java,Software Engineering,Java Swing,Other Java Swing Libraries. DB Used: MySQL</a>
-                                    </strong>
-                                </li>
-                                <li>Year:
-                                    <strong>September, 2015</a>
-                                    </strong>
-                                </li>
-                                <li>Team Members:
-                                    <strong>1</a>
-                                    </strong>
-                                </li>
-									
-                            </ul>
-							
-							<li>For More Info:
-									<strong><a href="https://github.com/vimoxshah/PMSSwing" target="_blank">Github</a></strong>
-							</li>
-							<br/>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-	
-	 <div class="portfolio-modal modal fade" id="portfolioModal12" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Web Site like Stumbleupon</h2>
-                            <hr class="star-primary">
-                            <img src="img/portfolio/stumbleupon.png" class="img-responsive img-centered" alt="">
-                            <p><a href=""></a>Users can register and securely login on web site.User can update his profile and change profile pic,change other profile settings.
-if user Click On stumble button then random site will be opened in new tab..</p>
-                            <ul class="list-inline item-details">
-                              <li>Technology Used:
-                                    <strong> PHP,HTML,CSS,Javascript, DB Used: MySQL</a>
-                                    </strong>
-                                </li>
-                                <li>Year:
-                                    <strong>April, 2015</a>
-                                    </strong>
-                                </li>
-                                <li>Team Members:
-                                    <strong>2</a>
-                                    </strong>
-                                </li>
-									
-                            </ul>
-							
-							<li>For More Info:
-									<strong><a href="https://github.com/vimoxshah/StumbleUpon" target="_blank">Github</a></strong>
-							</li>
-							<br/>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-	
-	<div class="portfolio-modal modal fade" id="portfolioModal4" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Collabera Certified Apache Hadoop Developer</h2>
-                            <hr class="star-primary">
-                            <img src="img/portfolio/vc.png" class="img-responsive img-centered" alt="">
-								
-								<p>View PDF:<a href="https://drive.google.com/file/d/0B4sgi_l6SWkBQVAtVmR6YTlPQ3M/view?usp=sharing" target="_blank">Here</a></p>
-								<br/>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-	
-	<div class="portfolio-modal modal fade" id="portfolioModal5" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>MongoDB For Java Developer</h2>
-                            <hr class="star-primary">
-                            <img src="img/portfolio/vm.png" class="img-responsive img-centered" alt="">
-                            <p>View PDF:<a href="https://drive.google.com/file/d/0B4sgi_l6SWkBMFdQb2steHh6RTg/view?usp=sharing" target="_blank">Here</a></p>
-							<br/>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-	
-	<div class="portfolio-modal modal fade" id="portfolioModal6" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Machine Learning With Big Data </h2>
-                            <hr class="star-primary">
-                            <img src="img/portfolio/ml.png" class="img-responsive img-centered" alt="">
-                            
-							<p>View PDF:<a href="https://drive.google.com/file/d/0B4sgi_l6SWkBUmFjMmx0QzhKMHc/view?usp=sharing" target="_blank">Here</a></p>
-							<br/>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-	
-	<div class="portfolio-modal modal fade" id="portfolioModal7" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Data Manipulation at Scale: Systems and Algorithms </h2>
-                            <hr class="star-primary">
-                            <img src="img/portfolio/ds.png" class="img-responsive img-centered" alt="">
-                            <p>View PDF:<a href="https://drive.google.com/file/d/0B4sgi_l6SWkBWHhLSW9iUlAyOGc/view?usp=sharing" target="_blank">Here</a></p>
-							<br/>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-	
-	<div class="portfolio-modal modal fade" id="portfolioModal8" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Text Retrieval and Search Engine</h2>
-                            <hr class="star-primary">
-                            <img src="img/portfolio/ts.png" class="img-responsive img-centered" alt="">
-                            <p>View PDF:<a href="https://drive.google.com/file/d/0B4sgi_l6SWkBQ0R0Q3cyNm9ZcWc/view?usp=sharing" target="_blank">Here</a></p>
-							<br/>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-	
-	<div class="portfolio-modal modal fade" id="portfolioModal13" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Graph Analytics for Big Data </h2>
-                            <hr class="star-primary">
-                            <img src="img/portfolio/graph.png" class="img-responsive img-centered" alt="">
-                            <p>View PDF:<a href="https://drive.google.com/file/d/0B4sgi_l6SWkBOUNLRXRBMi12NXM/view?usp=sharing" target="_blank">Here</a></p>
-							<br/>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-	
-	
+    <div class="bento">
+      <div class="cell w2 tint rv">
+        <div class="stat">112k+ <small>nodes</small></div>
+        <h3>A fleet-wide code ontology</h3>
+        <p>One graph unifying services, events, routes, models, database columns, frontend components and mobile screens. Cross-service questions resolve by graph traversal in under 100 ms, with no model in the loop and no answer that cannot be traced back to source.</p>
+      </div>
 
+      <div class="cell rv">
+        <div class="stat">22 <small>MCP tools</small></div>
+        <h3>Tooling an agent can hold</h3>
+        <p>A thin surface consolidated down from more than a hundred tools. Fewer, higher-leverage capabilities cut the attention an agent burns on choosing, and every error comes back as a structured envelope it can correct against.</p>
+      </div>
 
-    <!-- jQuery -->
-    <script src="js/jquery.js"></script>
+      <div class="cell rv">
+        <div class="stat">48 <small>commands</small></div>
+        <h3>Spec-driven SDLC</h3>
+        <p>Spec to plan to scope to tasks to implementation to review, with an engineering constitution loaded on every run so standards get enforced rather than remembered.</p>
+      </div>
 
-    <!-- Bootstrap Core JavaScript -->
-    <script src="js/bootstrap.min.js"></script>
+      <div class="cell w2 tint rv">
+        <h3>Multi-model orchestration</h3>
+        <p>Each task routed to the cheapest tier that can do it well, with judgment reserved for the moments where a mistake compounds. Read-only lanes advise and review; only write lanes touch code, and every diff gets verified. A task that fails twice escalates carrying its failure log, rather than retrying blind.</p>
+      </div>
 
-    <!-- Plugin JavaScript -->
-    <script src="http://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.3/jquery.easing.min.js"></script>
-    <script src="js/classie.js"></script>
-    <script src="js/cbpAnimatedHeader.js"></script>
+      <div class="cell w2 rv">
+        <h3>Production platform engineering</h3>
+        <p>The day job underneath the agent work: event-driven microservices in Python, Node and Ruby over Postgres, Redis and Elasticsearch, running on Kubernetes across AWS and GCP.</p>
+      </div>
 
-    <!-- Contact Form JavaScript -->
-    <script src="js/jqBootstrapValidation.js"></script>
-    <script src="js/contact_me.js"></script>
+      <div class="cell rv">
+        <h3>Agent harness and hooks</h3>
+        <p>Lifecycle hooks, session context injection and structure-only telemetry, so the harness itself can be measured and tuned instead of guessed at.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Custom Theme JavaScript -->
-    <script src="js/freelancer.js"></script>
-	
-	
-	
+<!-- ===== open source : featured + pair ===== -->
+<section id="open-source">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Open source</h2>
+      <p class="lede">Tools pulled out of daily agent work and published under MIT.</p>
+    </div>
+
+    <div class="feature rv">
+      <div class="shot">
+        <img src="img/oss/session-replay-demo.gif" width="1200" height="750" alt="Animated demo: scrubbing through a recorded agent session in the replay player" loading="lazy" decoding="async">
+      </div>
+      <div>
+        <div class="repo-h"><h3>claude-session-replay</h3></div>
+        <p>A video player for what your agent actually did. It turns a session transcript into one self-contained HTML file you can scrub, step through and hand to a teammate. No dependencies to view, and nothing leaves your machine until you share the file.</p>
+        <div class="tags"><span class="tag">node</span><span class="tag">zero-dependency</span><span class="tag">local-first</span><span class="tag">jsonl</span></div>
+        <a class="repo-link" href="https://github.com/vimoxshah/claude-session-replay">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="pair">
+      <article class="card rv">
+        <div class="repo-h"><h3>claude-codex-orchestrator</h3><span class="stars">3 stars</span></div>
+        <p>An orchestrator and executor split across two models. Claude plans, decomposes and verifies; Codex writes the code once the spec is frozen, and makes no design calls of its own.</p>
+        <div class="plate">
+          <img src="img/oss/claude-codex-orchestrator.svg" width="940" height="620" alt="Diagram: the plan, dispatch, execute, return and verify loop between the two models" loading="lazy" decoding="async">
+        </div>
+        <a class="repo-link" href="https://github.com/vimoxshah/claude-codex-orchestrator">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </article>
+
+      <article class="card rv">
+        <div class="repo-h"><h3>claude-router</h3><span class="stars">2 stars</span></div>
+        <p>Route each task to the cheapest model tier that can do it well, through model-pinned subagents. Cheap models for volume, premium ones only where a mistake compounds.</p>
+        <div class="plate">
+          <img src="img/oss/claude-router.svg" width="960" height="620" alt="Diagram: tasks routed across model-pinned subagent lanes by task class" loading="lazy" decoding="async">
+        </div>
+        <a class="repo-link" href="https://github.com/vimoxshah/claude-router">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== stack band ===== -->
+<section class="band">
+  <div class="wrap">
+    <div class="row rv">
+      <h2>Day to day</h2>
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">Node.js</span><span class="chip">Ruby</span>
+        <span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Redis</span>
+        <span class="chip">Elasticsearch</span><span class="chip">Docker</span><span class="chip">Kubernetes</span>
+        <span class="chip">AWS</span><span class="chip">GCP</span>
+      </div>
+    </div>
+    <p class="note rv">Earlier work from a Hadoop and data-engineering chapter still lives on <a href="https://github.com/vimoxshah?tab=repositories">GitHub</a>. The most-used piece is a <a href="https://github.com/vimoxshah/payroll-management-system">Java payroll management system</a> that picked up 24 stars.</p>
+  </div>
+</section>
+
+<!-- ===== contact ===== -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Open to conversations about agent infrastructure.</h2>
+      <p class="lede">If you are building systems where agents do real engineering work, or you want to compare notes on deterministic retrieval, I would like to hear about it.</p>
+      <div class="links">
+        <a href="mailto:vmoksh.shah179@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 6.5L21 6"/></svg>
+          Email
+        </a>
+        <a href="https://github.com/vimoxshah">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-1.94c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.42.36.79 1.07.79 2.15v3.19c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5z"/></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/vimoxshah/">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9.5 9h3.8v1.65h.05c.53-1 1.83-2.05 3.76-2.05 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.9c0-1.4-.03-3.2-2-3.2-2 0-2.3 1.53-2.3 3.1V21h-4z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://www.twitter.com/Vimox_shah">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2.5h3.4l-7.4 8.5 8.7 11.5h-6.8l-5.3-7-6.1 7H1.9l7.7-8.8L1.2 2.5h7l5 6.6zm-1.2 17.9h1.9L6.6 4.4H4.6z"/></svg>
+          Twitter
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <p>Vimox Shah. Ahmedabad, India.</p>
+    <p class="mono">One static file, no build step.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* theme : system preference by default, an explicit choice is persisted */
+  var root = document.documentElement;
+  var KEY = 'vs-theme';
+  var stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) {}
+
+  /* Only an explicit stored choice overrides the document. With nothing
+     stored we leave the markup alone, so CSS follows prefers-color-scheme. */
+  if (stored === 'light' || stored === 'dark') {
+    root.setAttribute('data-theme', stored);
+  }
+
+  function current() {
+    var explicit = root.getAttribute('data-theme');
+    if (explicit) return explicit;
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+
+  var btn = document.getElementById('themer');
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+  }
+
+  /* scroll reveal : IntersectionObserver only, never a scroll listener */
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+
+  function reveal(el, stagger) {
+    if (el.classList.contains('in')) return;
+    el.style.transitionDelay = (stagger || 0) + 'ms';
+    el.classList.add('in');
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var group = Array.prototype.filter.call(
+        el.parentNode.children,
+        function (n) { return n.classList && n.classList.contains('rv'); }
+      );
+      var idx = group.indexOf(el);
+      if (idx < 0) idx = 0;
+      reveal(el, Math.min(idx * 60, 240));
+      io.unobserve(el);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+
+  items.forEach(function (el) { io.observe(el); });
+
+  /* Safety net: whatever the observer has not reached within 1.5s gets
+     revealed anyway. Content must never be left permanently invisible. */
+  window.setTimeout(function () {
+    items.forEach(function (el) { reveal(el, 0); io.unobserve(el); });
+  }, 1500);
+})();
+</script>
 </body>
-
 </html>
