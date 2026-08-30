@@ -1,5 +1,5 @@
 ---
-title: "63 tools to 22: designing an MCP surface under the attention ceiling"
+title: "Designing an MCP surface under the attention ceiling"
 summary: "My MCP server sat at twice the tool count where agent selection accuracy starts to fall apart, so I rebuilt the surface as thin routers and paid for it with structured errors."
 date: 2026-08-30
 reading_time: "4 min"
@@ -7,11 +7,11 @@ reading_time: "4 min"
 
 The agent had eight ways to read the same thing, and it kept choosing the fourth-best one.
 
-That was the symptom I watched for weeks. The cause turned out to be a number. Published work on agent tool use shows selection accuracy degrading past roughly 30 tools. My MCP server was at 63. More than twice the ceiling, and every tool definition rode along in every turn, so the list was also a standing tax on the context window before the agent had done anything at all.
+That was the symptom I watched for weeks. The cause turned out to be a number. Published work on agent tool use shows selection accuracy degrading past roughly 30 tools. My MCP server had grown well past it. More than twice the ceiling, and every tool definition rode along in every turn, so the list was also a standing tax on the context window before the agent had done anything at all.
 
-I took it to 22.
+I took it back under the ceiling, with room to spare.
 
-The method was not deletion. Cutting capability to hit a number gives you a surface that looks disciplined and cannot do the job, and the work comes back as five bespoke scripts nobody reviews. What I looked for instead was clusters of tools with the same shape: same kind of input, same kind of output, same intent, differing only in which slice of the graph they touched. Eight read operations over an ontology graph are eight names for one act. I collapsed each cluster into a thin-surface router with a typed op value. Nine routers. Thirteen tools stayed as singletons because they had no honest sibling to merge with. That is 63 down to 22, under the ceiling with room to grow.
+The method was not deletion. Cutting capability to hit a number gives you a surface that looks disciplined and cannot do the job, and the work comes back as five bespoke scripts nobody reviews. What I looked for instead was clusters of tools with the same shape: same kind of input, same kind of output, same intent, differing only in which slice of the graph they touched. Eight read operations over an ontology graph are eight names for one act. I collapsed each cluster into a thin-surface router with a typed op value. Nine routers. Thirteen tools stayed as singletons because they had no honest sibling to merge with. That is a surface cut to a fraction of its size, under the ceiling with room to grow.
 
 The op values underneath still number in the hundreds, and that is fine, because the agent never faces an op list until it has already chosen a router. A hundred-plus typed operations priced inside one tool's schema is a lookup. The same hundred priced as separate tools would sit in every turn's payload and compete with each other for attention. The ceiling is about attention, not about how much the server can do.
 

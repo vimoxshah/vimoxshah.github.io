@@ -1,6 +1,6 @@
 ---
 title: "How I made a knowledge graph that checks itself"
-summary: "Structural answers about a 119-service fleet come back in under 100 ms, and each one can re-check itself against live source before anyone acts on it."
+summary: "Structural answers about an entire microservice fleet come back in milliseconds, and each one can re-check itself against live source before anyone acts on it."
 date: 2026-08-30
 reading_time: "4 min"
 ---
@@ -9,17 +9,17 @@ An engineer on my team wanted to remove a column. `core.credential.card_number`.
 
 That question used to cost a week. You grep across the repos, you read the hits, you miss the mobile app because it renames the field inside a DTO, and you learn about it in production. Nobody was lazy. The knowledge was real. It just lived in six people's heads, and the six heads were never in the room at the same time.
 
-So I compiled it. At Genea, a physical-security company, I built a deterministic ontology graph over a 119-service fleet. I call it an ontology graph rather than a knowledge graph because the difference is load-bearing: the entity types and the relation types were declared on purpose and reviewed, not scraped into a pile and named afterward. Keeping the word honest keeps the thing honest.
+So I compiled it. At Genea, a physical-security company, I built a deterministic ontology graph over the company's entire microservice fleet. I call it an ontology graph rather than a knowledge graph because the difference is load-bearing: the entity types and the relation types were declared on purpose and reviewed, not scraped into a pile and named afterward. Keeping the word honest keeps the thing honest.
 
-The pipeline is boring by design. Extractors read seven substrates: backend services, vendor protocols, code atoms, live database schema, frontend, cloud infrastructure, and the two mobile platforms. Each extractor writes a YAML manifest. Manifests go through Git review, like code, because a manifest is a claim about reality and a claim deserves a reviewer. A schema compiler unions the reviewed manifests into one typed graph, and it fails the build when what a manifest declares does not match what the extractor observed. Declared-versus-observed drift is a compile error, not a warning. What comes out is an atomic artifact of roughly 190K nodes with 100+ typed query operations over it.
+The pipeline is boring by design. Extractors read seven substrates: backend services, vendor protocols, code atoms, live database schema, frontend, cloud infrastructure, and the two mobile platforms. Each extractor writes a YAML manifest. Manifests go through Git review, like code, because a manifest is a claim about reality and a claim deserves a reviewer. A schema compiler unions the reviewed manifests into one typed graph, and it fails the build when what a manifest declares does not match what the extractor observed. Declared-versus-observed drift is a compile error, not a warning. What comes out is one atomic graph artifact with a catalog of typed query operations over it.
 
-Answers return in under 100 ms, with no model call. Same question, same answer, every time.
+Answers return in milliseconds, with no model call. Same question, same answer, every time.
 
 That property is worth being precise about. A model asked "what consumes this column?" returns something plausible, and plausible is not true. Worse, the gap is invisible. A traversal returns what the graph contains, so when it is wrong, it is wrong in a way you can inspect, reproduce, and fix yourself.
 
 But a compiled graph has its own silent failure, and it is the interesting one. Code moves. The graph does not notice. Two weeks after a build, an answer can be confidently, precisely stale, and it looks exactly like a fresh one. That is where most code graphs quietly rot, and it is the part I spent the most time on.
 
-Four structural operations take a verification flag. With it set, the query answers from the graph and then re-reads the live source behind every node in that answer, in under 200 ms, returning evidence per node. Here is the `card_number` query with verification on:
+Four structural operations take a verification flag. With it set, the query answers from the graph and then re-reads the live source behind every node in that answer, returning evidence per node. Here is the `card_number` query with verification on:
 
 ```
 core.credential.card_number  ->  blast radius (verified)

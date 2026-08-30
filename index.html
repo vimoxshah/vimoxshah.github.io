@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vimox Shah — Lead Software Engineer, AI platform infrastructure</title>
-<meta name="description" content="I build the deterministic layer that lets AI agents do real engineering work inside a real company: an ontology graph of a 119-service fleet, a governed delivery pipeline, and the evals and telemetry that keep both honest.">
+<meta name="description" content="I build the deterministic layer that lets AI agents do real engineering work inside a real company: an ontology graph of the whole company, a governed delivery pipeline, and the evals and telemetry that keep both honest.">
 <link rel="canonical" href="https://vimoxshah.github.io/">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vimox Shah">
 <meta property="og:title" content="Vimox Shah — Agents need something true to stand on">
-<meta property="og:description" content="Lead Software Engineer. Deterministic infrastructure for AI agents: an ontology graph of a 119-service fleet, a governed delivery pipeline, honest evals and telemetry. Five open-source tools you can install today.">
+<meta property="og:description" content="Lead Software Engineer. Deterministic infrastructure for AI agents: an ontology graph of the whole company, a governed delivery pipeline, honest evals and telemetry. Five open-source tools you can install today.">
 <meta property="og:url" content="https://vimoxshah.github.io/">
 <meta property="og:image" content="https://vimoxshah.github.io/img/og.png">
 <meta property="og:image:width" content="1280">
@@ -76,7 +76,7 @@
       <div>
         <p class="eyebrow">Lead Software Engineer · AI infrastructure</p>
         <h1>Agents don't need to be smarter. They need something <em>true</em> to stand on.</h1>
-        <p class="lede">I build the deterministic layer that lets AI agents do real engineering work inside a real company: an ontology graph of a 119-service fleet, a governed delivery pipeline, and the evals and telemetry that keep both honest. It runs in production at Genea, where my engineering team uses it every day.</p>
+        <p class="lede">I build the deterministic layer that lets AI agents do real engineering work inside a real company: an ontology graph of the whole company, a governed delivery pipeline, and the evals and telemetry that keep both honest. It runs in production at Genea, where my engineering team uses it every day.</p>
         <div class="cta">
           <a class="btn primary" href="#film" data-play="film">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
@@ -98,9 +98,9 @@
     </div>
 
     <div class="stats" aria-label="Key numbers">
-      <div class="stat"><div class="n">119</div><div class="l">services compiled into one ontology graph: code, database schema, infrastructure, frontend, mobile, decisions.</div></div>
-      <div class="stat"><div class="n">&lt;100<small>ms</small></div><div class="l">to answer a cross-service structural question. Deterministic, traceable to source, no model in the loop.</div></div>
-      <div class="stat"><div class="n">190<small>+</small></div><div class="l">versioned releases since March 2026, each with its decision record. Built solo, alongside the day job.</div></div>
+      <div class="stat"><div class="n">Deterministic</div><div class="l">Structural answers come from a compiled ontology graph of the company, not from a model's guess. Same question, same answer, traceable to source.</div></div>
+      <div class="stat"><div class="n">Self-verifying</div><div class="l">Every answer can re-check itself against live source before anyone acts on it. A stale answer reports itself instead of being trusted.</div></div>
+      <div class="stat"><div class="n">Governed</div><div class="l">Agents work inside a constitution and open draft PRs with evidence. Nothing merges without a person.</div></div>
     </div>
   </div>
 </section>
@@ -120,9 +120,9 @@
         <h3>An ontology graph of the whole company</h3>
         <p>Seven substrates, each extracted on its own and reviewed in Git before it compiles, unioned into one graph that agents query instead of grepping.</p>
         <ul>
-          <li><b>~190K nodes</b> across services, events, routes, schema columns, infrastructure, frontend components and mobile screens</li>
-          <li><b>100+ typed query operations</b>, answered in under 100 ms with no model call</li>
-          <li><b>Drift verification:</b> any answer re-checked against live source in under 200 ms, with per-node evidence. A stale answer reports itself.</li>
+          <li><b>One graph</b> spanning services, events, routes, schema columns, infrastructure, frontend components and mobile screens</li>
+          <li><b>Typed query operations</b> answered deterministically, in milliseconds, with no model call</li>
+          <li><b>Drift verification:</b> any answer re-checked against live source before it is acted on, with per-node evidence. A stale answer reports itself.</li>
         </ul>
       </div>
       <div class="plane">
@@ -148,42 +148,37 @@
     </div>
 
     <div class="diagram" aria-label="Diagram: an agent's request passes through the three planes and comes back as a verified change">
-      <svg viewBox="0 0 960 300" role="img" aria-labelledby="dgt">
+      <svg viewBox="0 0 960 330" role="img" aria-labelledby="dgt">
         <title id="dgt">From intent to verified change, through three planes</title>
         <defs>
           <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink-3)"/></marker>
         </defs>
         <!-- left: intent -->
-        <rect x="16" y="112" width="150" height="76" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
-        <text x="91" y="144" text-anchor="middle" font-family="var(--sans)" font-weight="700" font-size="16" fill="var(--ink)">Intent</text>
-        <text x="91" y="166" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--ink-2)">a spec, a bug, a question</text>
-        <line x1="166" y1="150" x2="206" y2="150" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="12" y="110" width="176" height="80" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="100" y="143" text-anchor="middle" font-family="var(--sans)" font-weight="700" font-size="16" fill="var(--ink)">Intent</text>
+        <text x="100" y="166" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink-2)">a spec · a bug · a question</text>
+        <line x1="188" y1="150" x2="220" y2="150" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#arr)"/>
         <!-- planes -->
-        <g>
-          <rect x="212" y="22" width="530" height="78" rx="12" fill="var(--card)" stroke="var(--line-2)"/>
-          <text x="232" y="50" font-family="var(--mono)" font-size="11" letter-spacing="1.5" fill="var(--accent)">01 KNOWLEDGE</text>
-          <text x="232" y="74" font-family="var(--sans)" font-weight="600" font-size="15" fill="var(--ink)">Ontology graph · 119 services · answers in &lt;100 ms · drift-verified</text>
-
-          <rect x="212" y="111" width="530" height="78" rx="12" fill="var(--card)" stroke="var(--line-2)"/>
-          <text x="232" y="139" font-family="var(--mono)" font-size="11" letter-spacing="1.5" fill="var(--accent)">02 WORKFLOW</text>
-          <text x="232" y="163" font-family="var(--sans)" font-weight="600" font-size="15" fill="var(--ink)">Spec → plan → blast radius → parallel agents → adversarial review</text>
-
-          <rect x="212" y="200" width="530" height="78" rx="12" fill="var(--card)" stroke="var(--line-2)"/>
-          <text x="232" y="228" font-family="var(--mono)" font-size="11" letter-spacing="1.5" fill="var(--accent)">03 ENFORCEMENT</text>
-          <text x="232" y="252" font-family="var(--sans)" font-weight="600" font-size="15" fill="var(--ink)">Hooks · self-tested gates · structured errors · honest telemetry</text>
-        </g>
-        <!-- vertical flow between planes -->
-        <line x1="477" y1="100" x2="477" y2="111" stroke="var(--ink-3)" stroke-width="1.5"/>
-        <line x1="477" y1="189" x2="477" y2="200" stroke="var(--ink-3)" stroke-width="1.5"/>
+        <rect x="226" y="20" width="516" height="78" rx="12" fill="var(--card)" stroke="var(--line-2)"/>
+        <text x="246" y="48" font-family="var(--mono)" font-size="11" letter-spacing="1.5" fill="var(--accent)">01 KNOWLEDGE</text>
+        <text x="246" y="72" font-family="var(--sans)" font-weight="600" font-size="15" fill="var(--ink)">Ontology graph of the company · deterministic answers · drift-verified</text>
+        <rect x="226" y="111" width="516" height="78" rx="12" fill="var(--card)" stroke="var(--line-2)"/>
+        <text x="246" y="139" font-family="var(--mono)" font-size="11" letter-spacing="1.5" fill="var(--accent)">02 WORKFLOW</text>
+        <text x="246" y="163" font-family="var(--sans)" font-weight="600" font-size="15" fill="var(--ink)">Spec → plan → blast radius → parallel agents → adversarial review</text>
+        <rect x="226" y="202" width="516" height="78" rx="12" fill="var(--card)" stroke="var(--line-2)"/>
+        <text x="246" y="230" font-family="var(--mono)" font-size="11" letter-spacing="1.5" fill="var(--accent)">03 ENFORCEMENT</text>
+        <text x="246" y="254" font-family="var(--sans)" font-weight="600" font-size="15" fill="var(--ink)">Hooks · self-tested gates · structured errors · honest telemetry</text>
+        <line x1="484" y1="98" x2="484" y2="111" stroke="var(--ink-3)" stroke-width="1.5"/>
+        <line x1="484" y1="189" x2="484" y2="202" stroke="var(--ink-3)" stroke-width="1.5"/>
         <!-- right: outcome -->
-        <line x1="742" y1="150" x2="782" y2="150" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#arr)"/>
-        <rect x="788" y="98" width="156" height="104" rx="12" fill="var(--card)" stroke="var(--ok)" stroke-width="1.5"/>
-        <text x="866" y="136" text-anchor="middle" font-family="var(--sans)" font-weight="700" font-size="16" fill="var(--ink)">Verified change</text>
-        <text x="866" y="158" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--ink-2)">draft PR + evidence</text>
-        <text x="866" y="178" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--ink-2)">a human merges</text>
-        <!-- learning loop back -->
-        <path d="M866 202 C 866 262, 91 262, 91 190" fill="none" stroke="var(--ink-3)" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#arr)"/>
-        <text x="478" y="296" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">every shipped change writes back a decision the next run can read</text>
+        <line x1="742" y1="150" x2="774" y2="150" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="780" y="98" width="168" height="104" rx="12" fill="var(--card)" stroke="var(--ok)" stroke-width="1.5"/>
+        <text x="864" y="136" text-anchor="middle" font-family="var(--sans)" font-weight="700" font-size="16" fill="var(--ink)">Verified change</text>
+        <text x="864" y="158" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink-2)">draft PR + evidence</text>
+        <text x="864" y="178" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink-2)">a human merges</text>
+        <!-- learning loop, routed below the planes so it crosses nothing -->
+        <path d="M864 202 L864 306 L100 306 L100 192" fill="none" stroke="var(--ink-3)" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#arr)"/>
+        <text x="484" y="326" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">every shipped change writes back a decision the next run can read</text>
       </svg>
       <p class="caption">The agent is the CPU. The planes are the operating system. Nothing merges without a person.</p>
     </div>
@@ -196,15 +191,15 @@
         <p>Identifiers below are illustrative, not from a real system.</p>
       </div>
       <pre class="term" aria-label="Example query and result"><span class="p">$</span> ontology ask <span class="k">"who depends on core.credential.card_number?"</span>
-<span class="c">ontology graph · 119 services · 41 ms · no model call</span>
+<span class="c">ontology graph · deterministic · no model call</span>
 
   auth-service       Credential.card_number         <span class="w">writes</span>
   event-processor    on credential.issued           reads   <span class="c">via sns:credential-events</span>
   admin-web          &lt;CredentialTable&gt; column       reads
   ios-app            CredentialDTO.cardNumber       reads
 
-<span class="c">verify=true</span>  <span class="ok">✓ 4/4 nodes match live source</span>  <span class="c">(163 ms)</span>
-<span class="c">blast radius: 4 services · 2 repos need a coordinated change</span></pre>
+<span class="c">verify=true</span>  <span class="ok">✓ all 4 nodes match live source</span>
+<span class="c">blast radius: 4 consumers across backend, events, web and mobile</span></pre>
     </div>
 
     <div class="inventory" aria-label="What ships around the pipeline">
@@ -298,7 +293,7 @@
         <div class="num">01</div>
         <h3>Determinism before generation</h3>
         <p>Wherever a model could be asked, a graph query is asked first. Models are for judgment. Retrieval, blast radius and contracts are facts, and facts should be looked up, not generated.</p>
-        <div class="ex"><b>Where it shows:</b> a cross-service question resolves by graph traversal in under 100 ms with no model call, and every answer traces back to a source file.</div>
+        <div class="ex"><b>Where it shows:</b> a cross-service question resolves by graph traversal in milliseconds with no model call, and every answer traces back to a source file.</div>
       </div>
       <div class="pr">
         <div class="num">02</div>
@@ -309,8 +304,8 @@
       <div class="pr">
         <div class="num">03</div>
         <h3>Attention is a budget</h3>
-        <p>Agent tool selection degrades past roughly thirty tools. The MCP server sat at sixty-three. Fewer, higher-leverage capabilities beat a long menu, and every new one has to justify its slot.</p>
-        <div class="ex"><b>Where it shows:</b> 63 tools consolidated to 22, with a written decision tree that every proposed capability has to pass before it becomes a tool.</div>
+        <p>Published research puts the ceiling for reliable agent tool selection at roughly thirty tools. Ours had grown well past it. Fewer, higher-leverage capabilities beat a long menu, and every new one has to justify its slot.</p>
+        <div class="ex"><b>Where it shows:</b> the tool surface was consolidated to a fraction of its size behind a few thin routers, with a written decision tree every proposed capability has to pass before it becomes a tool.</div>
       </div>
       <div class="pr">
         <div class="num">04</div>
@@ -349,9 +344,9 @@
         <p>Seven substrates compiled into one ontology graph, and the drift check that makes a stale answer report itself instead of being trusted.</p>
         <span class="more">Read →</span>
       </a>
-      <a class="post" href="writing/sixty-three-tools-to-twenty-two.html">
+      <a class="post" href="writing/mcp-surface-under-the-attention-ceiling.html">
         <span class="meta">AUG 2026 · 4 MIN</span>
-        <h3>63 tools to 22: designing an MCP surface under the attention ceiling</h3>
+        <h3>Designing an MCP surface under the attention ceiling</h3>
         <p>Why a long tool menu makes agents worse, how the consolidation was done, and what the structured error envelope buys you.</p>
         <span class="more">Read →</span>
       </a>
