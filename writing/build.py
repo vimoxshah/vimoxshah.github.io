@@ -34,7 +34,7 @@ TEMPLATE = """<!doctype html>
 <meta name="twitter:creator" content="@Vimox_shah">
 <meta name="theme-color" content="#f7f6f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1016" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../styles.css?v=3">
 <script>try {{ var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); }} catch (e) {{}}</script>
 <script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"Article","headline":{title_json},"description":{summary_json},"datePublished":"{date}","author":{{"@type":"Person","name":"Vimox Shah","url":"{site}/"}},"url":"{site}/writing/{slug}.html"}}
@@ -89,6 +89,7 @@ def inline(s: str) -> str:
     s = re.sub(r"`([^`]+)`", lambda m: "<code>" + m.group(1) + "</code>", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)
+    s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', s)
     s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', s)
     return s
 
