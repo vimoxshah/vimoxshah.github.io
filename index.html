@@ -1,24 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vimox Shah - AI-native engineering systems</title>
-<meta name="description" content="I build systems where AI agents do real engineering work: deterministic code intelligence, a fleet-wide ontology, and MCP tooling for spec-driven SDLC.">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="favicon.png" type="image/png">
+<title>Vimox Shah — Lead Software Engineer, AI platform infrastructure</title>
+<meta name="description" content="I build the deterministic layer that lets AI agents do real engineering work inside a real company: an ontology graph of a 119-service fleet, a governed delivery pipeline, and the evals and telemetry that keep both honest.">
 <link rel="canonical" href="https://vimoxshah.github.io/">
-<link rel="preload" as="image" href="img/vimox.png">
-
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="icon" href="favicon.ico" sizes="any">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Vimox Shah - AI-native engineering systems">
-<meta property="og:description" content="Deterministic code intelligence, a fleet-wide ontology, and MCP tooling for spec-driven SDLC.">
+<meta property="og:site_name" content="Vimox Shah">
+<meta property="og:title" content="Vimox Shah — Agents need something true to stand on">
+<meta property="og:description" content="Lead Software Engineer. Deterministic infrastructure for AI agents: an ontology graph of a 119-service fleet, a governed delivery pipeline, honest evals and telemetry. Five open-source tools you can install today.">
 <meta property="og:url" content="https://vimoxshah.github.io/">
-<meta property="og:image" content="https://vimoxshah.github.io/img/vimox.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://vimoxshah.github.io/img/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@Vimox_shah">
-
+<meta name="twitter:image" content="https://vimoxshah.github.io/img/og.png">
+<meta name="theme-color" content="#f7f6f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1016" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Apply a saved theme before first paint so there is no flash.
+  try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,551 +33,416 @@
   "name": "Vimox Shah",
   "url": "https://vimoxshah.github.io/",
   "image": "https://vimoxshah.github.io/img/vimox.png",
-  "jobTitle": "Platform and AI Systems Engineer",
+  "jobTitle": "Lead Software Engineer",
   "worksFor": { "@type": "Organization", "name": "Genea" },
   "address": { "@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressCountry": "IN" },
+  "knowsAbout": ["AI agents", "Model Context Protocol", "knowledge graphs", "spec-driven development", "evaluation harnesses", "distributed systems"],
   "sameAs": [
     "https://github.com/vimoxshah",
     "https://www.linkedin.com/in/vimoxshah/",
-    "https://www.twitter.com/Vimox_shah"
+    "https://x.com/Vimox_shah",
+    "https://www.npmjs.com/~vimoxshah"
   ]
 }
 </script>
-
-<style>
-/* ==========================================================================
-   Tokens. One accent (emerald), one radius (6px), one warm-neutral family.
-   Dual theme: follows prefers-color-scheme, overridable via [data-theme].
-   ========================================================================== */
-:root{
-  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-
-  --r: 6px;
-  --maxw: 1180px;
-  --gut: clamp(1.25rem, 4vw, 3rem);
-  --ease: cubic-bezier(.16,1,.3,1);
-
-  /* Dark is the base declaration. A light system preference overrides it
-     below, and the nav toggle overrides both by setting [data-theme]. */
-  --bg:      #0d0d0f;
-  --bg-2:    #15151a;
-  --bg-3:    #1b1b21;
-  --fg:      #f3f3f0;
-  --fg-2:    #a6a6b0;
-  --fg-3:    #82828d;
-  --line:    #26262d;
-  --line-2:  #33333c;
-  --accent:  #34d399;
-  --accent-ink: #08120e;
-  --accent-wash: rgba(52,211,153,.10);
-  --plate:   #f7f7f5;   /* light plate: the authored SVG figures are light-on-white */
-  --shadow:  0 18px 44px rgba(0,0,0,.42);
-}
-:root[data-theme="light"]{
-  --bg:      #fbfbf9;
-  --bg-2:    #f3f3f0;
-  --bg-3:    #ecece8;
-  --fg:      #17171a;
-  --fg-2:    #52525b;
-  --fg-3:    #6b6b74;
-  --line:    #e3e3de;
-  --line-2:  #d3d3cd;
-  --accent:  #0b7a5c;
-  --accent-ink: #ffffff;
-  --accent-wash: rgba(11,122,92,.08);
-  --plate:   #ffffff;
-  --shadow:  0 18px 44px rgba(20,20,25,.10);
-}
-@media (prefers-color-scheme: light){
-  :root:not([data-theme]){
-    --bg:#fbfbf9; --bg-2:#f3f3f0; --bg-3:#ecece8;
-    --fg:#17171a; --fg-2:#52525b; --fg-3:#6b6b74;
-    --line:#e3e3de; --line-2:#d3d3cd;
-    --accent:#0b7a5c; --accent-ink:#fff; --accent-wash:rgba(11,122,92,.08);
-    --plate:#fff; --shadow:0 18px 44px rgba(20,20,25,.10);
-  }
-}
-
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
-body{
-  margin:0; background:var(--bg); color:var(--fg);
-  font-family:var(--sans); font-size:16px; line-height:1.6;
-  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
-}
-img,svg{max-width:100%; height:auto; display:block}
-a{color:inherit}
-h1,h2,h3{margin:0; font-weight:600; letter-spacing:-.022em; line-height:1.14}
-p{margin:0}
-::selection{background:var(--accent); color:var(--accent-ink)}
-:where(a,button):focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:3px}
-
-.wrap{max-width:var(--maxw); margin-inline:auto; padding-inline:var(--gut)}
-/* Clipped rather than pushed offscreen, so it can never widen the layout. */
-.skip{
-  position:fixed; left:1rem; top:1rem; z-index:100;
-  background:var(--accent); color:var(--accent-ink);
-  padding:.7rem 1.1rem; border-radius:var(--r); font-weight:600; text-decoration:none;
-  clip-path:inset(50%); width:1px; height:1px; overflow:hidden; white-space:nowrap;
-}
-.skip:focus{clip-path:none; width:auto; height:auto; overflow:visible}
-.mono{font-family:var(--mono); font-variant-ligatures:none}
-
-/* ---------- nav : one line, 64px ------------------------------------- */
-.nav{
-  position:sticky; top:0; z-index:40; height:64px;
-  display:flex; align-items:center;
-  background:var(--bg);
-  border-bottom:1px solid var(--line);
-}
-@supports (backdrop-filter:blur(12px)){
-  .nav{background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px)}
-}
-.nav .wrap{display:flex; align-items:center; gap:1.5rem; width:100%}
-.brand{
-  font-family:var(--mono); font-size:.9rem; font-weight:600;
-  letter-spacing:-.01em; text-decoration:none; white-space:nowrap;
-}
-.brand b{color:var(--accent); font-weight:600}
-.nav nav{margin-left:auto; display:flex; align-items:center; gap:1.4rem}
-.nav nav a{
-  font-size:.86rem; color:var(--fg-2); text-decoration:none;
-  white-space:nowrap; transition:color .2s var(--ease);
-}
-.nav nav a:hover{color:var(--fg)}
-.themer{
-  display:grid; place-items:center; width:34px; height:34px; flex:none;
-  background:transparent; border:1px solid var(--line-2); border-radius:var(--r);
-  color:var(--fg-2); cursor:pointer; padding:0;
-  transition:color .2s var(--ease), border-color .2s var(--ease);
-}
-.themer:hover{color:var(--fg); border-color:var(--fg-3)}
-.themer svg{width:16px; height:16px}
-.themer .sun{display:none}
-:root[data-theme="light"] .themer .sun{display:block}
-:root[data-theme="light"] .themer .moon{display:none}
-@media (prefers-color-scheme: light){
-  :root:not([data-theme]) .themer .sun{display:block}
-  :root:not([data-theme]) .themer .moon{display:none}
-}
-@media (max-width:680px){ .nav nav a[data-opt]{display:none} }
-
-/* ---------- section rhythm ------------------------------------------- */
-section{padding-block:clamp(4rem,9vw,7rem)}
-.head h2{font-size:clamp(1.6rem,3.6vw,2.35rem); max-width:34ch; margin-bottom:.9rem}
-.lede{color:var(--fg-2); max-width:62ch; font-size:1.02rem}
-
-/* ---------- hero : asymmetric split --------------------------------- */
-.hero{padding-top:clamp(3rem,7vw,5rem); padding-bottom:clamp(3.5rem,8vw,6rem)}
-.hero .grid{display:grid; gap:clamp(2.5rem,5vw,4.5rem); grid-template-columns:1fr; align-items:center}
-@media (min-width:900px){ .hero .grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)} }
-.hero h1{font-size:clamp(2.05rem,5.3vw,3.5rem); letter-spacing:-.032em; max-width:24ch}
-.hero h1 .em{color:var(--accent)}
-.hero .lede{margin-top:1.35rem; font-size:clamp(1rem,1.6vw,1.12rem)}
-.cta{display:flex; flex-wrap:wrap; gap:.75rem; margin-top:2rem}
-.btn{
-  display:inline-flex; align-items:center; gap:.5rem;
-  padding:.72rem 1.15rem; border-radius:var(--r);
-  font-size:.92rem; font-weight:600; text-decoration:none; white-space:nowrap;
-  border:1px solid transparent; cursor:pointer;
-  transition:transform .18s var(--ease), background .2s var(--ease), border-color .2s var(--ease);
-}
-.btn-primary{background:var(--accent); color:var(--accent-ink)}
-.btn-primary:hover{transform:translateY(-1px)}
-.btn-primary:active{transform:scale(.98)}
-.btn-ghost{border-color:var(--line-2); color:var(--fg)}
-.btn-ghost:hover{border-color:var(--fg-3); background:var(--bg-2); transform:translateY(-1px)}
-.btn-ghost:active{transform:scale(.98)}
-
-.portrait{position:relative; width:min(255px,60vw); margin-inline:auto}
-.portrait img{
-  border-radius:var(--r); border:1px solid var(--line-2);
-  background:var(--bg-2); box-shadow:var(--shadow);
-}
-.portrait::after{
-  content:""; position:absolute; inset:auto 0 -1px 0; height:2px;
-  background:var(--accent); border-radius:0 0 var(--r) var(--r);
-}
-@media (min-width:900px){ .portrait{margin-inline:0 auto} }
-
-/* ---------- thesis : full-width editorial statement ------------------ */
-.thesis{background:var(--bg-2); border-block:1px solid var(--line)}
-.thesis blockquote{
-  margin:0; font-size:clamp(1.35rem,3.2vw,2.05rem);
-  font-weight:500; letter-spacing:-.024em; line-height:1.28; max-width:31ch;
-}
-.thesis .after{margin-top:1.5rem; color:var(--fg-2); max-width:58ch; font-size:1.02rem}
-.thesis .rule{width:44px; height:2px; background:var(--accent); margin-bottom:1.75rem}
-
-/* ---------- bento : 6 cells, 3 col-units per row -------------------- */
-.bento{
-  display:grid; gap:1px; background:var(--line);
-  border:1px solid var(--line); border-radius:var(--r);
-  overflow:hidden; margin-top:2.75rem;
-}
-@media (min-width:880px){ .bento{grid-template-columns:repeat(3,1fr)} }
-.cell{
-  background:var(--bg); padding:clamp(1.4rem,2.6vw,2rem);
-  display:flex; flex-direction:column; gap:.6rem; min-width:0;
-}
-@media (min-width:880px){ .cell.w2{grid-column:span 2} }
-.cell h3{font-size:1.03rem; letter-spacing:-.012em}
-.cell p{color:var(--fg-2); font-size:.93rem}
-.stat{
-  font-family:var(--mono); font-size:clamp(1.9rem,4.2vw,2.65rem);
-  font-weight:600; letter-spacing:-.04em; line-height:1; color:var(--accent);
-}
-.stat small{font-size:.4em; letter-spacing:0; color:var(--fg-3); font-weight:500; margin-left:.5em}
-.cell.tint{background:linear-gradient(150deg,var(--accent-wash),transparent 62%),var(--bg)}
-.plate{
-  background:var(--plate); border:1px solid var(--line-2);
-  border-radius:var(--r); padding:.75rem; margin-top:auto;
-}
-.plate img{border-radius:2px}
-
-/* ---------- open source : featured + pair ---------------------------- */
-.feature{
-  display:grid; gap:clamp(1.75rem,3.5vw,3rem);
-  grid-template-columns:1fr; align-items:center; margin-top:2.75rem;
-  padding:clamp(1.4rem,2.8vw,2rem);
-  border:1px solid var(--line); border-radius:var(--r); background:var(--bg-2);
-}
-@media (min-width:900px){ .feature{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)} }
-.shot{border:1px solid var(--line-2); border-radius:var(--r); overflow:hidden; background:var(--bg-3)}
-.repo-h{display:flex; align-items:baseline; gap:.6rem; flex-wrap:wrap}
-.repo-h h3{font-family:var(--mono); font-size:1.02rem; letter-spacing:-.02em; word-break:break-word}
-.stars{font-size:.78rem; color:var(--fg-3); white-space:nowrap}
-.feature p{color:var(--fg-2); margin-top:.8rem; max-width:52ch}
-.tags{display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1.1rem}
-.tag{
-  font-family:var(--mono); font-size:.73rem; color:var(--fg-2);
-  border:1px solid var(--line-2); border-radius:var(--r); padding:.25rem .5rem;
-}
-.pair{display:grid; gap:1.25rem; grid-template-columns:1fr; margin-top:1.25rem}
-@media (min-width:760px){ .pair{grid-template-columns:1fr 1fr} }
-.card{
-  border:1px solid var(--line); border-radius:var(--r); background:var(--bg-2);
-  padding:clamp(1.25rem,2.4vw,1.6rem); display:flex; flex-direction:column; gap:.8rem;
-  transition:border-color .2s var(--ease), transform .2s var(--ease);
-}
-.card:hover{border-color:var(--fg-3); transform:translateY(-2px)}
-.card p{color:var(--fg-2); font-size:.93rem}
-.repo-link{
-  margin-top:1.1rem; font-size:.88rem; font-weight:600; color:var(--accent);
-  text-decoration:none; display:inline-flex; align-items:center; gap:.35rem;
-  align-self:flex-start;
-}
-.repo-link:hover{text-decoration:underline; text-underline-offset:3px}
-.repo-link svg{width:13px; height:13px}
-
-/* ---------- stack band ---------------------------------------------- */
-.band{background:var(--bg-2); border-block:1px solid var(--line); padding-block:clamp(2.75rem,5vw,3.75rem)}
-.band .row{display:flex; flex-wrap:wrap; align-items:center; gap:.9rem 2.5rem}
-.band h2{font-size:1.02rem; letter-spacing:-.012em; white-space:nowrap}
-.chips{display:flex; flex-wrap:wrap; gap:.45rem}
-.chip{
-  font-family:var(--mono); font-size:.79rem; color:var(--fg-2);
-  border:1px solid var(--line-2); border-radius:var(--r);
-  padding:.32rem .6rem; background:var(--bg);
-}
-.band .note{color:var(--fg-2); font-size:.88rem; margin-top:1.6rem; max-width:62ch}
-.band .note a{color:var(--fg); text-decoration:underline; text-underline-offset:2px}
-.band .note a:hover{color:var(--accent)}
-
-/* ---------- contact + footer ---------------------------------------- */
-.contact h2{font-size:clamp(1.7rem,3.8vw,2.5rem); max-width:26ch}
-.contact .lede{margin-top:1rem}
-.links{display:flex; flex-wrap:wrap; gap:.65rem; margin-top:2rem}
-.links a{
-  display:inline-flex; align-items:center; gap:.5rem;
-  font-size:.9rem; font-weight:500; text-decoration:none;
-  border:1px solid var(--line-2); border-radius:var(--r); padding:.6rem .95rem;
-  color:var(--fg);
-  transition:border-color .2s var(--ease), background .2s var(--ease), transform .18s var(--ease);
-}
-.links a:hover{border-color:var(--fg-3); background:var(--bg-2); transform:translateY(-1px)}
-.links a:active{transform:scale(.98)}
-.links svg{width:15px; height:15px; flex:none}
-footer{border-top:1px solid var(--line); padding-block:2.25rem}
-footer .row{display:flex; flex-wrap:wrap; gap:.6rem 1.5rem; align-items:baseline; justify-content:space-between}
-footer p{font-size:.84rem; color:var(--fg-3)}
-
-/* ---------- motion : MOTION_INTENSITY 4 -----------------------------
-   Gated on .js so a script failure can never leave content invisible. */
-@media (prefers-reduced-motion: no-preference){
-  .js .rv{opacity:0; transform:translateY(18px); transition:opacity .6s var(--ease), transform .6s var(--ease)}
-  .js .rv.in{opacity:1; transform:none}
-}
-@media (prefers-reduced-motion: reduce){
-  *{animation:none !important; transition:none !important}
-}
-</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav">
+<header class="site-header">
   <div class="wrap">
-    <a class="brand" href="#top">vimox<b>.</b>shah</a>
-    <nav>
-      <a href="#approach" data-opt>Approach</a>
-      <a href="#build" data-opt>What I build</a>
+    <a class="mark" href="#top" aria-label="Vimox Shah, home">vimox<b>.</b>shah</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a>
       <a href="#open-source">Open source</a>
+      <a href="#principles">Principles</a>
+      <a href="#writing">Writing</a>
+      <a href="#now">Now</a>
       <a href="#contact">Contact</a>
-      <button class="themer" id="themer" type="button" aria-label="Switch colour theme">
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
-      </button>
     </nav>
+    <button class="themer" id="themer" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
   </div>
 </header>
 
 <main id="main">
-<span id="top"></span>
 
-<!-- ===== hero : asymmetric split ===== -->
-<section class="hero">
-  <div class="wrap grid">
-    <div>
-      <h1>I build systems where AI agents do <span class="em">real</span> engineering work.</h1>
-      <p class="lede">Deterministic code intelligence, a fleet-wide ontology, and MCP tooling for spec-driven SDLC. Platform engineering at Genea.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="#open-source">View open source</a>
-        <a class="btn btn-ghost" href="#contact">Get in touch</a>
-      </div>
-    </div>
-    <div class="portrait">
-      <img src="img/vimox.png" width="400" height="400" alt="Portrait of Vimox Shah" fetchpriority="high" decoding="async">
-    </div>
-  </div>
-</section>
-
-<!-- ===== thesis : full-width editorial statement ===== -->
-<section class="thesis" id="approach">
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" style="border-top:0">
   <div class="wrap">
-    <div class="rv">
-      <div class="rule"></div>
-      <blockquote>Agents fail on missing context, not missing intelligence.</blockquote>
-      <p class="after">So I stopped asking models to guess at a codebase and started handing them ground truth: a queryable graph of what the system actually is, answered in milliseconds with no model in the loop. Retrieval that is deterministic and verifiable beats retrieval that is merely plausible.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ===== what I build : bento, 6 cells, 3 col-units per row ===== -->
-<section id="build">
-  <div class="wrap">
-    <div class="head rv">
-      <h2>What I build</h2>
-      <p class="lede">Infrastructure that makes autonomous engineering work repeatable rather than lucky.</p>
-    </div>
-
-    <div class="bento">
-      <div class="cell w2 tint rv">
-        <div class="stat">112k+ <small>nodes</small></div>
-        <h3>A fleet-wide code ontology</h3>
-        <p>One graph unifying services, events, routes, models, database columns, frontend components and mobile screens. Cross-service questions resolve by graph traversal in under 100 ms, with no model in the loop and no answer that cannot be traced back to source.</p>
-      </div>
-
-      <div class="cell rv">
-        <div class="stat">22 <small>MCP tools</small></div>
-        <h3>Tooling an agent can hold</h3>
-        <p>A thin surface consolidated down from more than a hundred tools. Fewer, higher-leverage capabilities cut the attention an agent burns on choosing, and every error comes back as a structured envelope it can correct against.</p>
-      </div>
-
-      <div class="cell rv">
-        <div class="stat">48 <small>commands</small></div>
-        <h3>Spec-driven SDLC</h3>
-        <p>Spec to plan to scope to tasks to implementation to review, with an engineering constitution loaded on every run so standards get enforced rather than remembered.</p>
-      </div>
-
-      <div class="cell w2 tint rv">
-        <h3>Multi-model orchestration</h3>
-        <p>Each task routed to the cheapest tier that can do it well, with judgment reserved for the moments where a mistake compounds. Read-only lanes advise and review; only write lanes touch code, and every diff gets verified. A task that fails twice escalates carrying its failure log, rather than retrying blind.</p>
-      </div>
-
-      <div class="cell w2 rv">
-        <h3>Production platform engineering</h3>
-        <p>The day job underneath the agent work: event-driven microservices in Python, Node and Ruby over Postgres, Redis and Elasticsearch, running on Kubernetes across AWS and GCP.</p>
-      </div>
-
-      <div class="cell rv">
-        <h3>Agent harness and hooks</h3>
-        <p>Lifecycle hooks, session context injection and structure-only telemetry, so the harness itself can be measured and tuned instead of guessed at.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== open source : featured + pair ===== -->
-<section id="open-source">
-  <div class="wrap">
-    <div class="head rv">
-      <h2>Open source</h2>
-      <p class="lede">Tools pulled out of daily agent work and published under MIT.</p>
-    </div>
-
-    <div class="feature rv">
-      <div class="shot">
-        <img src="img/oss/session-replay-demo.gif" width="1200" height="750" alt="Animated demo: scrubbing through a recorded agent session in the replay player" loading="lazy" decoding="async">
+    <div class="grid">
+      <div>
+        <p class="eyebrow">Lead Software Engineer · AI infrastructure</p>
+        <h1>Agents don't need to be smarter. They need something <em>true</em> to stand on.</h1>
+        <p class="lede">I build the deterministic layer that lets AI agents do real engineering work inside a real company: an ontology graph of a 119-service fleet, a governed delivery pipeline, and the evals and telemetry that keep both honest. It runs in production at Genea, where my engineering team uses it every day.</p>
+        <div class="cta">
+          <a class="btn primary" href="#film" data-play="film">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            Watch the 3-minute film
+          </a>
+          <a class="btn" href="#open-source">See the open source</a>
+        </div>
       </div>
       <div>
-        <div class="repo-h"><h3>claude-session-replay</h3></div>
-        <p>A video player for what your agent actually did. It turns a session transcript into one self-contained HTML file you can scrub, step through and hand to a teammate. No dependencies to view, and nothing leaves your machine until you share the file.</p>
-        <div class="tags"><span class="tag">node</span><span class="tag">zero-dependency</span><span class="tag">local-first</span><span class="tag">jsonl</span></div>
-        <a class="repo-link" href="https://github.com/vimoxshah/claude-session-replay">View on GitHub
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </a>
+        <div class="video" id="film" data-video="8z7oUbKL5i4" data-title="Intent is the new source code">
+          <img src="img/film-poster.jpg" width="1280" height="720" alt="Title frame of the film Intent is the new source code" loading="eager" fetchpriority="high">
+          <button class="play" type="button" aria-label="Play the film: Intent is the new source code">
+            <span class="label">Intent is the new source code<small>The platform, in three minutes</small></span>
+            <span class="disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          </button>
+        </div>
+        <p class="caption">Plays from YouTube when you press play. Nothing loads until then.</p>
       </div>
     </div>
 
-    <div class="pair">
-      <article class="card rv">
-        <div class="repo-h"><h3>claude-codex-orchestrator</h3><span class="stars">3 stars</span></div>
-        <p>An orchestrator and executor split across two models. Claude plans, decomposes and verifies; Codex writes the code once the spec is frozen, and makes no design calls of its own.</p>
-        <div class="plate">
-          <img src="img/oss/claude-codex-orchestrator.svg" width="940" height="620" alt="Diagram: the plan, dispatch, execute, return and verify loop between the two models" loading="lazy" decoding="async">
+    <div class="stats" aria-label="Key numbers">
+      <div class="stat"><div class="n">119</div><div class="l">services compiled into one ontology graph: code, database schema, infrastructure, frontend, mobile, decisions.</div></div>
+      <div class="stat"><div class="n">&lt;100<small>ms</small></div><div class="l">to answer a cross-service structural question. Deterministic, traceable to source, no model in the loop.</div></div>
+      <div class="stat"><div class="n">190<small>+</small></div><div class="l">versioned releases since March 2026, each with its decision record. Built solo, alongside the day job.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The work</p>
+      <h2>One pipeline, three planes.</h2>
+      <p>Every AI coding tool fails the same way inside a real company: not at writing code, but at knowing the organization. Which service consumes which event. What breaks three repos away when a column is renamed. Which rules are non-negotiable. I stopped asking models to guess at that and compiled it instead.</p>
+    </div>
+
+    <div class="planes">
+      <div class="plane">
+        <div class="k">01 · Knowledge plane</div>
+        <h3>An ontology graph of the whole company</h3>
+        <p>Seven substrates, each extracted on its own and reviewed in Git before it compiles, unioned into one graph that agents query instead of grepping.</p>
+        <ul>
+          <li><b>~190K nodes</b> across services, events, routes, schema columns, infrastructure, frontend components and mobile screens</li>
+          <li><b>100+ typed query operations</b>, answered in under 100 ms with no model call</li>
+          <li><b>Drift verification:</b> any answer re-checked against live source in under 200 ms, with per-node evidence. A stale answer reports itself.</li>
+        </ul>
+      </div>
+      <div class="plane">
+        <div class="k">02 · Workflow plane</div>
+        <h3>Spec to shipped, with a constitution loaded on every run</h3>
+        <p>A Claude Code plugin that drives the whole delivery loop, so agents operate inside the guardrails rather than around them.</p>
+        <ul>
+          <li><b>Brainstorm → spec → plan → blast radius → tasks → implement → verify → review → PR</b></li>
+          <li><b>Parallel agents</b> in isolated git worktrees, one per service, so concurrent work cannot corrupt itself</li>
+          <li><b>Model routing:</b> judgment goes to the strongest tier, volume to the cheapest; a task that fails twice escalates with its failure log</li>
+        </ul>
+      </div>
+      <div class="plane">
+        <div class="k">03 · Enforcement plane</div>
+        <h3>Prompts drift. Hooks don't.</h3>
+        <p>Anything that must always be true is enforced by machinery, not remembered by a model.</p>
+        <ul>
+          <li><b>Lifecycle hooks</b> and CI drift gates, each shipped with a negative self-test that proves it fails when it should</li>
+          <li><b>Structured error envelopes</b> (error code, retryable, suggested action, cited rule) so an agent self-corrects instead of guessing</li>
+          <li><b>Structure-only telemetry</b> with per-field redaction classes: the platform measures itself without reading your code</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="diagram" aria-label="Diagram: an agent's request passes through the three planes and comes back as a verified change">
+      <svg viewBox="0 0 960 300" role="img" aria-labelledby="dgt">
+        <title id="dgt">From intent to verified change, through three planes</title>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink-3)"/></marker>
+        </defs>
+        <!-- left: intent -->
+        <rect x="16" y="112" width="150" height="76" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="91" y="144" text-anchor="middle" font-family="var(--sans)" font-weight="700" font-size="16" fill="var(--ink)">Intent</text>
+        <text x="91" y="166" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--ink-2)">a spec, a bug, a question</text>
+        <line x1="166" y1="150" x2="206" y2="150" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#arr)"/>
+        <!-- planes -->
+        <g>
+          <rect x="212" y="22" width="530" height="78" rx="12" fill="var(--card)" stroke="var(--line-2)"/>
+          <text x="232" y="50" font-family="var(--mono)" font-size="11" letter-spacing="1.5" fill="var(--accent)">01 KNOWLEDGE</text>
+          <text x="232" y="74" font-family="var(--sans)" font-weight="600" font-size="15" fill="var(--ink)">Ontology graph · 119 services · answers in &lt;100 ms · drift-verified</text>
+
+          <rect x="212" y="111" width="530" height="78" rx="12" fill="var(--card)" stroke="var(--line-2)"/>
+          <text x="232" y="139" font-family="var(--mono)" font-size="11" letter-spacing="1.5" fill="var(--accent)">02 WORKFLOW</text>
+          <text x="232" y="163" font-family="var(--sans)" font-weight="600" font-size="15" fill="var(--ink)">Spec → plan → blast radius → parallel agents → adversarial review</text>
+
+          <rect x="212" y="200" width="530" height="78" rx="12" fill="var(--card)" stroke="var(--line-2)"/>
+          <text x="232" y="228" font-family="var(--mono)" font-size="11" letter-spacing="1.5" fill="var(--accent)">03 ENFORCEMENT</text>
+          <text x="232" y="252" font-family="var(--sans)" font-weight="600" font-size="15" fill="var(--ink)">Hooks · self-tested gates · structured errors · honest telemetry</text>
+        </g>
+        <!-- vertical flow between planes -->
+        <line x1="477" y1="100" x2="477" y2="111" stroke="var(--ink-3)" stroke-width="1.5"/>
+        <line x1="477" y1="189" x2="477" y2="200" stroke="var(--ink-3)" stroke-width="1.5"/>
+        <!-- right: outcome -->
+        <line x1="742" y1="150" x2="782" y2="150" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="788" y="98" width="156" height="104" rx="12" fill="var(--card)" stroke="var(--ok)" stroke-width="1.5"/>
+        <text x="866" y="136" text-anchor="middle" font-family="var(--sans)" font-weight="700" font-size="16" fill="var(--ink)">Verified change</text>
+        <text x="866" y="158" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--ink-2)">draft PR + evidence</text>
+        <text x="866" y="178" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--ink-2)">a human merges</text>
+        <!-- learning loop back -->
+        <path d="M866 202 C 866 262, 91 262, 91 190" fill="none" stroke="var(--ink-3)" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#arr)"/>
+        <text x="478" y="296" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">every shipped change writes back a decision the next run can read</text>
+      </svg>
+      <p class="caption">The agent is the CPU. The planes are the operating system. Nothing merges without a person.</p>
+    </div>
+
+    <div class="example">
+      <div class="prose">
+        <h3 style="margin-bottom:12px">What it feels like to use</h3>
+        <p>Someone wants to rename a database column. In most companies that question costs a day of Slack and one surprise in production. Here it is a query.</p>
+        <p>The graph names every consumer across the backend, the event bus, the web app and the iOS app, then <b>re-checks each node against live source</b> before anyone acts on the answer. No model was asked. Nothing was guessed.</p>
+        <p>Identifiers below are illustrative, not from a real system.</p>
+      </div>
+      <pre class="term" aria-label="Example query and result"><span class="p">$</span> ontology ask <span class="k">"who depends on core.credential.card_number?"</span>
+<span class="c">ontology graph · 119 services · 41 ms · no model call</span>
+
+  auth-service       Credential.card_number         <span class="w">writes</span>
+  event-processor    on credential.issued           reads   <span class="c">via sns:credential-events</span>
+  admin-web          &lt;CredentialTable&gt; column       reads
+  ios-app            CredentialDTO.cardNumber       reads
+
+<span class="c">verify=true</span>  <span class="ok">✓ 4/4 nodes match live source</span>  <span class="c">(163 ms)</span>
+<span class="c">blast radius: 4 services · 2 repos need a coordinated change</span></pre>
+    </div>
+
+    <div class="inventory" aria-label="What ships around the pipeline">
+      <div class="inv"><b>Intelligence layer</b>Two front doors over one graph: an MCP tool for agents mid-session, and a CLI that takes a plain-English question.</div>
+      <div class="inv"><b>Claude Code plugin</b>Commands, skills, agents and multi-agent workflows for the full delivery loop, with lifecycle hooks underneath.</div>
+      <div class="inv"><b>Specs Review Studio</b>Once agents write the specs, the bottleneck moves to reviewing them. A reading room with threads and sign-off, not a diff viewer.</div>
+      <div class="inv"><b>agentd</b>Background agents, on your schedule: deterministic monitors and spec-gated builders that emit draft PRs only. The merge capability is physically removed.</div>
+      <div class="inv"><b>One-command installers</b>macOS and Windows, self-updating, shipping a pre-built knowledge snapshot so the first question works.</div>
+      <div class="inv"><b>Telemetry that respects code</b>Structure-only events into a warehouse and dashboards, so the platform can be tuned instead of guessed at.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OPEN SOURCE ============ -->
+<section id="open-source" class="tint">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Open source</p>
+      <h2>Tools pulled out of daily agent work. Install any of them right now.</h2>
+      <p>All MIT. All zero-dependency where that was possible. Each one exists because I needed it on a Tuesday.</p>
+    </div>
+
+    <div class="oss">
+      <article class="card wide">
+        <div class="media"><img src="img/oss/skills-install.jpg" width="1420" height="600" alt="Terminal: one command links the same skills into Claude Code, Codex and Cursor from a single clone" loading="lazy"></div>
+        <div class="body">
+          <div class="title"><h3>skills</h3><span class="meta">npm · 10 skills · 18 agents · 13 harnesses</span></div>
+          <p class="desc">Skills and agents for AI coding agents, installed into Claude Code, Codex, Cursor, OpenCode, Copilot, Gemini CLI and more from one central clone. Symlinked, so <code>update</code> is one git pull and every harness sees it. Agents transpile to each harness's native format. Includes <code>visual-verify</code>: the agent renders what it built and looks at it before claiming it works.</p>
+          <div class="install"><span class="p">$</span> npx @vimoxshah/skills</div>
+          <div class="links"><a href="https://github.com/vimoxshah/skills">GitHub ↗</a><a href="https://www.npmjs.com/package/@vimoxshah/skills">npm ↗</a></div>
         </div>
-        <a class="repo-link" href="https://github.com/vimoxshah/claude-codex-orchestrator">View on GitHub
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </a>
       </article>
 
-      <article class="card rv">
-        <div class="repo-h"><h3>claude-router</h3><span class="stars">2 stars</span></div>
-        <p>Route each task to the cheapest model tier that can do it well, through model-pinned subagents. Cheap models for volume, premium ones only where a mistake compounds.</p>
-        <div class="plate">
-          <img src="img/oss/claude-router.svg" width="960" height="620" alt="Diagram: tasks routed across model-pinned subagent lanes by task class" loading="lazy" decoding="async">
+      <article class="card">
+        <div class="media">
+          <div class="video" data-video="nSR24-87Fb4" data-title="TokenFlow" style="border:0;border-radius:0;box-shadow:none;height:100%">
+            <img src="img/oss/tokenflow-poster.jpg" width="640" height="480" alt="TokenFlow dashboard: tokens per day across Claude Code, Codex and Cursor" loading="lazy">
+            <button class="play" type="button" aria-label="Play the TokenFlow video"><span class="label">TokenFlow, in two minutes</span><span class="disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button>
+          </div>
         </div>
-        <a class="repo-link" href="https://github.com/vimoxshah/claude-router">View on GitHub
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </a>
+        <div class="body">
+          <div class="title"><h3>tokenflow</h3><span class="meta">npm · brew · zero dependencies</span></div>
+          <p class="desc">See where your AI tokens actually go. Reads the logs your tools already write and turns them into honest analytics across Claude Code, Codex, OpenCode, Cursor and Cline. Dashboard, menu-bar app and CLI. Nothing leaves your machine.</p>
+          <div class="install"><span class="p">$</span> brew install --cask tokenflow</div>
+          <div class="links"><a href="https://github.com/vimoxshah/tokenflow">GitHub ↗</a><a href="https://vimoxshah.github.io/tokenflow/">Site ↗</a><a href="https://vimoxshah.github.io/tokenflow/demo/">Live demo ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="img/oss/session-replay-demo.gif" width="940" height="574" alt="Animated demo: scrubbing through a recorded agent session in the replay player" loading="lazy"></div>
+        <div class="body">
+          <div class="title"><h3>claude-session-replay</h3><span class="meta">npm · one HTML file out</span></div>
+          <p class="desc">A video player for what your agent actually did. Turns a session transcript into one self-contained HTML file you can scrub, step through and hand to a teammate. Nothing leaves your machine until you share the file.</p>
+          <div class="install"><span class="p">$</span> npx claude-session-replay session.jsonl</div>
+          <div class="links"><a href="https://github.com/vimoxshah/claude-session-replay">GitHub ↗</a><a href="https://www.npmjs.com/package/claude-session-replay">npm ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media pad"><img src="img/oss/claude-router.svg" width="960" height="620" alt="Diagram: tasks routed across model-pinned subagent lanes by task class" loading="lazy"></div>
+        <div class="body">
+          <div class="title"><h3>claude-router</h3><span class="meta">skill + 5 lane agents</span></div>
+          <p class="desc">Route each task to the cheapest Claude tier that can do it well, through model-pinned subagents. Volume to Haiku, building to Sonnet, review and hard problems to Opus, judgment to the top tier. Only write lanes touch code; every diff is verified by a different model than wrote it.</p>
+          <div class="install"><span class="p">$</span> npx @vimoxshah/skills --bundles routing</div>
+          <div class="links"><a href="https://github.com/vimoxshah/claude-router">GitHub ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media pad"><img src="img/oss/claude-codex-orchestrator.svg" width="960" height="620" alt="Diagram: the plan, dispatch, execute, return and verify loop between Claude and Codex" loading="lazy"></div>
+        <div class="body">
+          <div class="title"><h3>claude-codex-orchestrator</h3><span class="meta">skill + Codex profiles</span></div>
+          <p class="desc">An orchestrator and executor split across two vendors. Claude plans, decomposes and judges; Codex writes the code once the spec is frozen and makes no design calls of its own. Bounded work packets, three executor profiles, an escalation path.</p>
+          <div class="install"><span class="p">$</span> npx @vimoxshah/skills --bundles routing</div>
+          <div class="links"><a href="https://github.com/vimoxshah/claude-codex-orchestrator">GitHub ↗</a></div>
+        </div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ===== stack band ===== -->
-<section class="band">
+<!-- ============ PRINCIPLES ============ -->
+<section id="principles">
   <div class="wrap">
-    <div class="row rv">
-      <h2>Day to day</h2>
-      <div class="chips">
-        <span class="chip">Python</span><span class="chip">Node.js</span><span class="chip">Ruby</span>
-        <span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Redis</span>
-        <span class="chip">Elasticsearch</span><span class="chip">Docker</span><span class="chip">Kubernetes</span>
-        <span class="chip">AWS</span><span class="chip">GCP</span>
+    <div class="sec-head">
+      <p class="eyebrow">How I think</p>
+      <h2>Six things I believe, each with the place it shows up.</h2>
+    </div>
+    <div class="principles">
+      <div class="pr">
+        <div class="num">01</div>
+        <h3>Determinism before generation</h3>
+        <p>Wherever a model could be asked, a graph query is asked first. Models are for judgment. Retrieval, blast radius and contracts are facts, and facts should be looked up, not generated.</p>
+        <div class="ex"><b>Where it shows:</b> a cross-service question resolves by graph traversal in under 100 ms with no model call, and every answer traces back to a source file.</div>
+      </div>
+      <div class="pr">
+        <div class="num">02</div>
+        <h3>The graph reports its own staleness</h3>
+        <p>The first objection to any knowledge layer is "it will rot." So the layer checks itself: structural answers are re-verified against live source before anyone acts on them.</p>
+        <div class="ex"><b>Where it shows:</b> a failed drift check is a finding, not an error. The system says "this moved" instead of confidently pointing at the wrong file.</div>
+      </div>
+      <div class="pr">
+        <div class="num">03</div>
+        <h3>Attention is a budget</h3>
+        <p>Agent tool selection degrades past roughly thirty tools. The MCP server sat at sixty-three. Fewer, higher-leverage capabilities beat a long menu, and every new one has to justify its slot.</p>
+        <div class="ex"><b>Where it shows:</b> 63 tools consolidated to 22, with a written decision tree that every proposed capability has to pass before it becomes a tool.</div>
+      </div>
+      <div class="pr">
+        <div class="num">04</div>
+        <h3>Review that argues back</h3>
+        <p>A reviewer that agrees with everything is decoration. Review is structured as disagreement: independent read-only lanes, then a lane whose only job is to refute a passing verdict.</p>
+        <div class="ex"><b>Where it shows:</b> the accepting verdict never comes from the model that wrote the diff. Same-model review re-runs the blind spots that produced the code.</div>
+      </div>
+      <div class="pr">
+        <div class="num">05</div>
+        <h3>Honesty is a feature</h3>
+        <p>Impact claims stay commented out until they are measured. Telemetry ships structure, never content. "I could not look" is never reported as "nothing found."</p>
+        <div class="ex"><b>Where it shows:</b> there is no formal head-to-head benchmark yet, and this page says so. The rail to run one exists; the result does not, so it is not claimed.</div>
+      </div>
+      <div class="pr">
+        <div class="num">06</div>
+        <h3>Not building is a decision too</h3>
+        <p>The most useful architecture record is often the thing that was evaluated and declined, with the reasoning written down where the next person will find it.</p>
+        <div class="ex"><b>Where it shows:</b> a SQLite graph runtime was prototyped, measured and deferred, with the trade-off recorded in the changelog next to the release it would have shipped in.</div>
       </div>
     </div>
-    <p class="note rv">Earlier work from a Hadoop and data-engineering chapter still lives on <a href="https://github.com/vimoxshah?tab=repositories">GitHub</a>. The most-used piece is a <a href="https://github.com/vimoxshah/payroll-management-system">Java payroll management system</a> that picked up 24 stars.</p>
   </div>
 </section>
 
-<!-- ===== contact ===== -->
-<section class="contact" id="contact">
+<!-- ============ WRITING ============ -->
+<section id="writing" class="tint">
   <div class="wrap">
-    <div class="rv">
-      <h2>Open to conversations about agent infrastructure.</h2>
-      <p class="lede">If you are building systems where agents do real engineering work, or you want to compare notes on deterministic retrieval, I would like to hear about it.</p>
-      <div class="links">
-        <a href="mailto:vmoksh.shah179@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 6.5L21 6"/></svg>
-          Email
-        </a>
-        <a href="https://github.com/vimoxshah">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-1.94c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.42.36.79 1.07.79 2.15v3.19c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5z"/></svg>
-          GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/vimoxshah/">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9.5 9h3.8v1.65h.05c.53-1 1.83-2.05 3.76-2.05 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.9c0-1.4-.03-3.2-2-3.2-2 0-2.3 1.53-2.3 3.1V21h-4z"/></svg>
-          LinkedIn
-        </a>
-        <a href="https://www.twitter.com/Vimox_shah">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2.5h3.4l-7.4 8.5 8.7 11.5h-6.8l-5.3-7-6.1 7H1.9l7.7-8.8L1.2 2.5h7l5 6.6zm-1.2 17.9h1.9L6.6 4.4H4.6z"/></svg>
-          Twitter
-        </a>
+    <div class="sec-head">
+      <p class="eyebrow">Writing</p>
+      <h2>Notes from building it.</h2>
+      <p>Longer form, one idea each. Written for people who build agent infrastructure and want the mechanism, not the pitch.</p>
+    </div>
+    <div class="posts">
+      <a class="post" href="writing/knowledge-graph-that-checks-itself.html">
+        <span class="meta">AUG 2026 · 4 MIN</span>
+        <h3>How I made a knowledge graph that checks itself</h3>
+        <p>Seven substrates compiled into one ontology graph, and the drift check that makes a stale answer report itself instead of being trusted.</p>
+        <span class="more">Read →</span>
+      </a>
+      <a class="post" href="writing/sixty-three-tools-to-twenty-two.html">
+        <span class="meta">AUG 2026 · 4 MIN</span>
+        <h3>63 tools to 22: designing an MCP surface under the attention ceiling</h3>
+        <p>Why a long tool menu makes agents worse, how the consolidation was done, and what the structured error envelope buys you.</p>
+        <span class="more">Read →</span>
+      </a>
+      <a class="post" href="writing/the-agent-that-cannot-merge.html">
+        <span class="meta">AUG 2026 · 4 MIN</span>
+        <h3>The agent that cannot merge</h3>
+        <p>Background agents on a schedule, draft PRs only, a merge capability that is physically absent, and why honest reports were the hard part.</p>
+        <span class="more">Read →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOW ============ -->
+<section id="now">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Now · August 2026</p>
+      <h2>Where I am, and how I got here.</h2>
+    </div>
+    <div class="now">
+      <img class="portrait" src="img/vimox.png" width="400" height="400" alt="Portrait of Vimox Shah" loading="lazy">
+      <div class="prose">
+        <p><b>Right now</b> I am shipping the open-source tools above, running background agents against a production fleet every night, and working on the unglamorous part: making their reports honest, so that "I could not look" never comes back as "nothing found." The next thing I want to publish is a head-to-head benchmark of agents with and without the ontology graph, with real error bars.</p>
+        <p>I have spent ten years on backend and platform work: a founding-team seat at a logistics startup through its 0→1, then access control and smart buildings at Genea, where I led the move from Heroku to AWS, shipped Apple Wallet mobile access with HID and Apple, and since 2025 have built the AI platform this page describes.</p>
+        <ul class="arc">
+          <li><span class="y">2025 → now</span><span><b>Lead Software Engineer, Genea.</b> AI platform and hardware systems. Everything under "The work".</span></li>
+          <li><span class="y">2021 → 2024</span><span><b>Senior Software Engineer, Genea.</b> Apple Wallet for mobile access, Heroku → AWS migration onto Fargate with Terraform, in-house IoT gateway, public APIs and the webhook ecosystem.</span></li>
+          <li><span class="y">2016 → 2021</span><span><b>Founding-team backend engineer, Shipmnts.</b> Logistics AI, intern to engineer through the 0→1. Event-driven microservices on GCP and Kubernetes.</span></li>
+          <li><span class="y">Education</span><span><b>B.E. Computer Engineering</b>, Dharmsinh Desai Institute of Technology. Google Cloud Architect track.</span></li>
+        </ul>
+        <div class="stack" aria-label="Day-to-day stack">
+          <span>Python</span><span>TypeScript</span><span>Node.js</span><span>Ruby</span><span>PostgreSQL</span><span>Redis</span><span>Elasticsearch</span><span>AWS</span><span>GCP</span><span>Kubernetes</span><span>Terraform</span><span>MCP</span><span>Claude Code</span>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="tint contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>If you are building the place where agents do real engineering work, I would like to talk.</h2>
+    <p class="lede" style="margin-top:16px">Agent infrastructure, evals, deterministic retrieval, or a team that needs someone who ships the whole loop and measures it honestly.</p>
+    <div class="row">
+      <a class="btn primary" href="mailto:vmoksh.shah179@gmail.com">Email</a>
+      <a class="btn" href="https://www.linkedin.com/in/vimoxshah/">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/vimoxshah">GitHub ↗</a>
+      <a class="btn" href="https://x.com/Vimox_shah">X ↗</a>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer>
-  <div class="wrap row">
-    <p>Vimox Shah. Ahmedabad, India.</p>
-    <p class="mono">One static file, no build step.</p>
-  </div>
+<footer class="wrap">
+  <span>Vimox Shah · Ahmedabad, India</span>
+  <span class="mono">Static pages, no build step. Fonts self-hosted. Video loads only when you press play.</span>
 </footer>
 
 <script>
 (function () {
-  'use strict';
-
-  /* theme : system preference by default, an explicit choice is persisted */
-  var root = document.documentElement;
-  var KEY = 'vs-theme';
-  var stored = null;
-  try { stored = localStorage.getItem(KEY); } catch (e) {}
-
-  /* Only an explicit stored choice overrides the document. With nothing
-     stored we leave the markup alone, so CSS follows prefers-color-scheme. */
-  if (stored === 'light' || stored === 'dark') {
-    root.setAttribute('data-theme', stored);
-  }
-
+  // Theme toggle: explicit choice wins; otherwise follow the system.
+  var root = document.documentElement, btn = document.getElementById('themer');
   function current() {
-    var explicit = root.getAttribute('data-theme');
-    if (explicit) return explicit;
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    var t = root.getAttribute('data-theme');
+    if (t) return t;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
+  btn.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
 
-  var btn = document.getElementById('themer');
-  if (btn) {
-    btn.addEventListener('click', function () {
-      var next = current() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem(KEY, next); } catch (e) {}
-    });
+  // Lite video embeds: swap the poster for a YouTube iframe only on demand.
+  function play(box) {
+    if (!box || box.querySelector('iframe')) return;
+    var id = box.getAttribute('data-video'), title = box.getAttribute('data-title') || 'Video';
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1';
+    f.title = title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.setAttribute('allowfullscreen', '');
+    box.appendChild(f);
   }
-
-  /* scroll reveal : IntersectionObserver only, never a scroll listener */
-  var items = Array.prototype.slice.call(document.querySelectorAll('.rv'));
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (reduce || !('IntersectionObserver' in window)) {
-    items.forEach(function (el) { el.classList.add('in'); });
-    return;
-  }
-
-  function reveal(el, stagger) {
-    if (el.classList.contains('in')) return;
-    el.style.transitionDelay = (stagger || 0) + 'ms';
-    el.classList.add('in');
-  }
-
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      var el = entry.target;
-      var group = Array.prototype.filter.call(
-        el.parentNode.children,
-        function (n) { return n.classList && n.classList.contains('rv'); }
-      );
-      var idx = group.indexOf(el);
-      if (idx < 0) idx = 0;
-      reveal(el, Math.min(idx * 60, 240));
-      io.unobserve(el);
-    });
-  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-
-  items.forEach(function (el) { io.observe(el); });
-
-  /* Safety net: whatever the observer has not reached within 1.5s gets
-     revealed anyway. Content must never be left permanently invisible. */
-  window.setTimeout(function () {
-    items.forEach(function (el) { reveal(el, 0); io.unobserve(el); });
-  }, 1500);
+  document.querySelectorAll('.video .play').forEach(function (b) {
+    b.addEventListener('click', function () { play(b.closest('.video')); });
+  });
+  document.querySelectorAll('[data-play]').forEach(function (a) {
+    a.addEventListener('click', function () { play(document.getElementById(a.getAttribute('data-play'))); });
+  });
 })();
 </script>
 </body>
