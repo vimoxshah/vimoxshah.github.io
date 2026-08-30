@@ -34,7 +34,7 @@ TEMPLATE = """<!doctype html>
 <meta name="twitter:creator" content="@Vimox_shah">
 <meta name="theme-color" content="#f7f6f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1016" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="../styles.css?v=3">
+<link rel="stylesheet" href="../styles.css?v=4">
 <script>try {{ var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); }} catch (e) {{}}</script>
 <script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"Article","headline":{title_json},"description":{summary_json},"datePublished":"{date}","author":{{"@type":"Person","name":"Vimox Shah","url":"{site}/"}},"url":"{site}/writing/{slug}.html"}}
