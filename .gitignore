@@ -1,2 +1,4 @@
 .DS_Store
 .genea/
+node_modules/
+build/shots/

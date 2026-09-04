@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 SITE = "https://vimoxshah.github.io"
 
 TEMPLATE = """<!doctype html>
-<html lang="en">
+<html lang="en" class="paper">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,33 +32,29 @@ TEMPLATE = """<!doctype html>
 <meta property="og:image" content="{site}/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@Vimox_shah">
-<meta name="theme-color" content="#f7f6f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1016" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="../styles.css?v=4">
-<script>try {{ var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); }} catch (e) {{}}</script>
+<meta name="theme-color" content="#F4EFE6">
+<link rel="stylesheet" href="../styles.css?v=5">
+<script>try {{ var h = localStorage.getItem('vs_hue'); if (h) document.documentElement.setAttribute('data-hue', h); }} catch (e) {{}}</script>
 <script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"Article","headline":{title_json},"description":{summary_json},"datePublished":"{date}","author":{{"@type":"Person","name":"Vimox Shah","url":"{site}/"}},"url":"{site}/writing/{slug}.html"}}
 </script>
 </head>
-<body>
-<header class="site-header">
+<body class="paper">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header paper">
   <div class="wrap">
     <a class="mark" href="../">vimox<b>.</b>shah</a>
     <nav class="nav" aria-label="Sections">
       <a href="../#work">Work</a>
-      <a href="../#open-source">Open source</a>
+      <a href="../#open-source">Tools</a>
       <a href="../#principles">Principles</a>
       <a href="../#writing">Writing</a>
       <a href="../#now">Now</a>
-      <a href="../#contact">Contact</a>
     </nav>
-    <button class="themer" id="themer" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    </button>
+    <div class="nav-right"><a class="nav-cta" href="../#hire">Hire me →</a></div>
   </div>
 </header>
-<main class="article">
+<main class="article" id="main">
   <p class="eyebrow">Writing · {date_h}</p>
   <h1>{title}</h1>
   <p class="summary">{summary}</p>
@@ -68,15 +64,18 @@ TEMPLATE = """<!doctype html>
   </div>
   <a class="back" href="../#writing">← All writing</a>
 </main>
-<footer class="wrap">
-  <span>Vimox Shah · Ahmedabad, India</span>
-  <span class="mono">Static pages, no build step.</span>
+<footer>
+  <div class="wrap">
+    <span>Vimox Shah · Ahmedabad, India</span>
+    <span class="mono">Static pages, no build step. Fonts self-hosted.</span>
+  </div>
 </footer>
 <script>
+// The hue picked on the home page carries into the essays.
 (function () {{
-  var root = document.documentElement, btn = document.getElementById('themer');
-  function current() {{ var t = root.getAttribute('data-theme'); if (t) return t; return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }}
-  btn.addEventListener('click', function () {{ var next = current() === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', next); try {{ localStorage.setItem('theme', next); }} catch (e) {{}} }});
+  var H = {{copper:['#E0803F','#F09A5E','224,128,63','#9E3E1B','158,62,27'],sage:['#8FBF9F','#A9D4B5','143,191,159','#2F6B45','47,107,69'],amber:['#F2B84B','#F7CB74','242,184,75','#7A5A0F','122,90,15'],ice:['#7FB0FF','#A3C6FF','127,176,255','#2D56B8','45,86,184'],lilac:['#C4B2F2','#D8CCF7','196,178,242','#5A3E9E','90,62,158']}};
+  var id = document.documentElement.getAttribute('data-hue'), v = H[id]; if (!v) return;
+  var s = document.documentElement.style; s.setProperty('--accent', v[0]); s.setProperty('--accent-2', v[1]); s.setProperty('--accent-rgb', v[2]); s.setProperty('--accent-paper', v[3]); s.setProperty('--accent-paper-rgb', v[4]);
 }})();
 </script>
 </body>

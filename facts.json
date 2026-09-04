@@ -1,0 +1,145 @@
+{
+  "date": "2026-09-04",
+  "facts": [
+    {
+      "id": "tools",
+      "value": "6",
+      "source": "GitHub: the six repos exist and are public",
+      "url": "https://github.com/vimoxshah?tab=repositories",
+      "hits": 2
+    },
+    {
+      "id": "years",
+      "value": "10",
+      "source": "now − 2016 (first role)",
+      "url": "https://www.linkedin.com/in/vimoxshah/",
+      "hits": 1
+    },
+    {
+      "id": "mit_count",
+      "value": "5",
+      "source": "GitHub: license.spdx_id === MIT across the six",
+      "url": "https://github.com/vimoxshah?tab=repositories",
+      "hits": 1
+    },
+    {
+      "id": "last_push",
+      "value": "3 Sep 2026",
+      "source": "GitHub: max(pushed_at) across the six repos",
+      "url": "https://github.com/vimoxshah?tab=repositories",
+      "hits": 1
+    },
+    {
+      "id": "npm_pkgs",
+      "value": "3",
+      "source": "npm registry: the packages resolve",
+      "url": "https://www.npmjs.com/~vimoxshah",
+      "hits": 1
+    },
+    {
+      "id": "skills_v",
+      "value": "0.1.2",
+      "source": "npm: dist-tags.latest",
+      "url": "https://www.npmjs.com/package/@vimoxshah/skills",
+      "hits": 1
+    },
+    {
+      "id": "tokenflow_v",
+      "value": "1.1.2",
+      "source": "npm: dist-tags.latest",
+      "url": "https://www.npmjs.com/package/@vimoxshah/tokenflow",
+      "hits": 1
+    },
+    {
+      "id": "replay_v",
+      "value": "1.0.0",
+      "source": "npm: dist-tags.latest",
+      "url": "https://www.npmjs.com/package/claude-session-replay",
+      "hits": 1
+    },
+    {
+      "id": "clockwork_v",
+      "value": "0.4.0",
+      "source": "GitHub: releases/latest tag",
+      "url": "https://github.com/vimoxshah/clockwork/releases/latest",
+      "hits": 1
+    },
+    {
+      "id": "harnesses",
+      "value": "13",
+      "source": "skills/harnesses.json: one row per harness",
+      "url": "https://github.com/vimoxshah/skills/blob/main/harnesses.json",
+      "hits": 2
+    },
+    {
+      "id": "skills_count",
+      "value": "10",
+      "source": "skills/README.md: the social-preview alt text",
+      "url": "https://github.com/vimoxshah/skills",
+      "hits": 1
+    },
+    {
+      "id": "agents_count",
+      "value": "18",
+      "source": "skills/README.md: the social-preview alt text",
+      "url": "https://github.com/vimoxshah/skills",
+      "hits": 1
+    },
+    {
+      "id": "tokenflow_tests",
+      "value": "145",
+      "source": "tokenflow/README.md: \"N tests\"",
+      "url": "https://github.com/vimoxshah/tokenflow",
+      "hits": 1
+    },
+    {
+      "id": "tokenflow_adapters",
+      "value": "10",
+      "source": "tokenflow/README.md: \"N adapters\"",
+      "url": "https://github.com/vimoxshah/tokenflow",
+      "hits": 1
+    },
+    {
+      "id": "clockwork_profiles",
+      "value": "13",
+      "source": "clockwork/README.md: \"N production-grade agent profiles\"",
+      "url": "https://github.com/vimoxshah/clockwork",
+      "hits": 1
+    },
+    {
+      "id": "services_migrated",
+      "value": "12+",
+      "source": "résumé dated 2026-09-04 (not hosted here): \"moving 12+ services onto Fargate ECS\"",
+      "url": "",
+      "hits": 1
+    },
+    {
+      "id": "effort_cut",
+      "value": "~70%",
+      "source": "résumé dated 2026-09-04 (not hosted here): \"cut users' day-to-day operational effort by ~70%\"",
+      "url": "",
+      "hits": 1
+    },
+    {
+      "id": "gcp_certs",
+      "value": "4",
+      "source": "résumé dated 2026-09-04 (not hosted here): \"Google Cloud Architect track (4 certs)\"",
+      "url": "",
+      "hits": 1
+    },
+    {
+      "id": "stamp",
+      "value": "2026-09-04",
+      "source": "the day this script last ran",
+      "hits": 1
+    }
+  ],
+  "drift": 0,
+  "missing": 0,
+  "gates": [
+    "node build/facts.mjs (this report)",
+    "node build/qa.mjs (6 viewports: console, overflow, hrefs, media, contrast, reduced motion)",
+    "node build/og.mjs (the share image, no numbers on it)",
+    "python3 writing/build.py (essays rendered from Markdown)"
+  ]
+}

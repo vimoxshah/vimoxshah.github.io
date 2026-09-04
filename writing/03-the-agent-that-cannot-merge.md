@@ -29,6 +29,6 @@ Conflating the last two is precisely how an autonomy system lies to you, and it 
 
 None of this makes the daemon good at engineering. It makes it safe to leave running, which is a smaller and more useful claim. The draft PRs still need me. Some are worth reading and some are not, and I have no measurement of the ratio.
 
-Two things I cannot claim. It has run in exactly one place: the engineering team I work with at Genea, a physical-security company, depends on it every day, and nobody outside has tried to break it. And there is no benchmark on the quality of what it produces on the nights it runs. I know what it cannot do because I removed those functions and can show you the absence. I do not know how often what it does produce is worth the budget.
+Two things I cannot claim. It has run in exactly one place: the engineering team I work with, at a physical-security company, depends on it every day, and nobody outside has tried to break it. And there is no benchmark on the quality of what it produces on the nights it runs. I know what it cannot do because I removed those functions and can show you the absence. I do not know how often what it does produce is worth the budget.
 
 The part I have not solved: the daemon can tell me it could not look, but how much judgment is worth spending on what it did find is still a call I make by hand, every morning.

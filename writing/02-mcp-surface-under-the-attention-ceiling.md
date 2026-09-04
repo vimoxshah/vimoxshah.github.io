@@ -40,6 +40,6 @@ Every new capability now runs the same decision tree. If an existing router alre
 
 The last rule is the one with teeth, and it is the reason I think of the tool list as an attention budget rather than an API surface. An API grows when someone needs something. A budget means a new tool is priced in the accuracy of every other tool, on every turn, forever. That reframing changed more of my design decisions than the refactor itself did.
 
-Now the caveats. I did not measure selection accuracy before and after, and I want that on the record. I moved under a published ceiling on the strength of that research plus my own session transcripts, which is judgment, not evidence. This runs in one organization: my engineering team at Genea, a physical-security company, uses it daily, and no outside team has stress-tested the shape. I can show you the surface and the reasoning. I cannot show you a controlled comparison.
+Now the caveats. I did not measure selection accuracy before and after, and I want that on the record. I moved under a published ceiling on the strength of that research plus my own session transcripts, which is judgment, not evidence. This runs in one organization: the engineering team I work with, at a physical-security company, uses it daily, and no outside team has stress-tested the shape. I can show you the surface and the reasoning. I cannot show you a controlled comparison.
 
 The open problem: I am under someone else's published ceiling, and I still have no idea where my own sits.
