@@ -9,6 +9,7 @@ A static, evidence-led personal site. The current home page gives the recruiter 
 - `/lab/` — interactive exhibit with explicit context, execution and evidence, no live model or internal data.
 - `/writing/` — essay index; all original article URLs and text preserved, with restyled shells.
 - `/about/`, `/now/`, `/contact/` — background, current interests and contact.
+- `/hire/` — a 30-second hiring manager brief, targeted roles and ownership evidence.
 - `/archive.html` — dated previous portfolio including its full detail, previous terminal captures, project cards and fact receipts. Not indexed in the new sitemap.
 
 No new runtime dependencies, accounts, trackers or remote fonts. Existing public project sites, GitHub links, npm commands, screenshots, essays and legacy anchors are preserved. The example illustration is synthetic. Public repo visibility was checked December 25, 2026; versions are linked to source rather than printed as live facts. Historical metrics remain in the dated archive with source provenance.
@@ -16,7 +17,7 @@ No new runtime dependencies, accounts, trackers or remote fonts. Existing public
 ## Build and test
 
 ```sh
-python3 build/observatory.py       # generate the 12 new static routes + sitemap
+python3 build/observatory.py       # generate the static routes, sitemap and RSS feed
 python3 writing/build.py          # render original essays with Observatory shell
 python3 build/observatory-qa.py    # links, local assets, IDs, headings, preserved essay bodies
 node --check observatory.js        # syntax

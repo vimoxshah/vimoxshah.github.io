@@ -6,7 +6,7 @@ from urllib.parse import urlparse,unquote
 from collections import Counter
 import re, subprocess
 root=Path(__file__).resolve().parent.parent
-pages=[root/"index.html",root/"archive.html",root/"404.html"]+list((root/"work").rglob("*.html"))+[(root/x/"index.html") for x in ("lab","writing","about","now","contact")]+list((root/"writing").glob("*.html"))
+pages=[root/"index.html",root/"archive.html",root/"404.html"]+list((root/"work").rglob("*.html"))+[(root/x/"index.html") for x in ("lab","writing","about","now","contact","hire")]+list((root/"writing").glob("*.html"))
 pages=sorted(set(pages))
 class Doc(HTMLParser):
  def __init__(self,path): super().__init__();self.path=path;self.ids=[];self.refs=[];self.h1=0;self.title=False;self.title_text=""
