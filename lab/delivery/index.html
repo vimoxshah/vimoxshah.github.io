@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Delivery Evidence Lab — Vimox Shah</title><meta name="description" content="Evaluate synthetic software-delivery fixtures, inspect deterministic gates, remediate failures and export human-reviewable evidence."><link rel="canonical" href="https://vimoxshah.github.io/lab/delivery/"><link rel="alternate" type="application/rss+xml" title="Vimox Shah — Writing" href="https://vimoxshah.github.io/rss.xml"><meta property="og:type" content="website"><meta property="og:site_name" content="Vimox Shah"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Vimox Shah — Engineering Observatory"><meta property="og:title" content="Delivery Evidence Lab — Vimox Shah"><meta property="og:description" content="Evaluate synthetic software-delivery fixtures, inspect deterministic gates, remediate failures and export human-reviewable evidence."><meta property="og:url" content="https://vimoxshah.github.io/lab/delivery/"><meta property="og:image" content="https://vimoxshah.github.io/img/observatory-og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#111512"><link rel="icon" href="/favicon.png" type="image/png"><link rel="preload" href="/fonts/SpaceGrotesk_700Bold.woff" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/observatory.css?v=3"><script src="/observatory.js?v=1" defer></script><link rel="stylesheet" href="/lab/delivery/delivery-lab.css?v=3"><script type="module" src="/lab/delivery/delivery-lab.js?v=2"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="shell navline"><a class="brand" href="/" aria-label="Vimox Shah, home"><span class="brand-mark" aria-hidden="true">VS<span>.</span></span><span>Vimox Shah<small>ENGINEERING OBSERVATORY</small></span></a><nav class="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/work/">Work</a><a href="/lab/" aria-current="page">Lab</a><a href="/writing/">Writing</a><a href="/about/">About</a><a href="/now/">Now</a></nav><a class="contact-nav" href="/hire/">Discuss a role <svg viewBox="0 0 18 18" aria-hidden="true" width="16" height="16"><path d="M3 9h11m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-navigation" hidden>Menu <span aria-hidden="true">+</span></button></div><nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation"><a href="/">Home</a><a href="/work/">Work</a><a href="/lab/" aria-current="page">Lab</a><a href="/writing/">Writing</a><a href="/about/">About</a><a href="/now/">Now</a><a href="/hire/">Discuss a role</a><a href="/contact/">Contact</a></nav></header><main id="main"><section class="shell delivery-intro">
+  <div class="delivery-heading">
+    <div><p class="eyebrow">LAB / INTERACTIVE ENGINEERING 02</p>
+      <h1>Let the evidence <em>make the decision.</em></h1>
+      <p>Run a deterministic software-delivery simulation. Change the assumptions, watch the gates stop unsafe work, repair the input, and inspect the evidence that earns a human decision.</p>
+    </div>
+    <aside class="delivery-synthetic"><span class="delivery-badge">SYNTHETIC SANDBOX</span><strong>Nothing touches a repository.</strong><p>Three fictional changes. No model API, production data, billing, deployment or merge.</p><a class="textlink" href="/lab/">All lab exhibits ↗</a></aside>
+  </div>
+  <nav class="delivery-reading" aria-label="Lab sections"><a href="#delivery-controls">Configure</a><a href="#delivery-evidence">Inspect evidence</a><a href="#delivery-method">Method &amp; limits</a></nav>
+</section>
+<div class="shell delivery-app" data-delivery-app hidden>
+  <div class="delivery-console" aria-labelledby="delivery-console-title">
+    <div class="delivery-console-top">
+      <div class="delivery-console-mark"><i aria-hidden="true"></i><div><p class="eyebrow">LOCAL TEST HARNESS / V2</p><h2 id="delivery-console-title">Delivery evidence lab</h2></div></div>
+      <div class="delivery-session"><span class="delivery-live-dot" aria-hidden="true"></span><span id="delivery-session-label">Session / 1 attempt</span><button type="button" class="delivery-reset" id="delivery-reset">Reset session</button></div>
+    </div>
+    <div class="delivery-gate-wrap">
+      <div class="delivery-gate-head"><div><p class="delivery-kicker">CONTROL PLANE / SIX GATES</p><p>The sequence is fixed. A failed gate prevents later work.</p></div><span class="delivery-code" id="delivery-gate-attempt">ATTEMPT-001</span></div>
+      <ol class="delivery-gates" id="delivery-gates" aria-label="Six delivery gate states"></ol>
+      <div class="delivery-gate-foot"><span><i class="delivery-legend-dot pass"></i>Pass</span><span><i class="delivery-legend-dot blocked"></i>Blocked</span><span><i class="delivery-legend-dot pending"></i>Pending human</span><span><i class="delivery-legend-dot not-run"></i>Not evaluated</span></div>
+    </div>
+    <div class="delivery-workspace">
+      <section class="delivery-controls" id="delivery-controls" aria-labelledby="delivery-controls-title">
+        <div class="delivery-panel-heading"><p class="delivery-kicker">INPUT / SNAPSHOT BUILDER</p><h3 id="delivery-controls-title">Design the attempt.</h3><p>Choose a scenario. The controls are fixture assertions, not actual repository operations.</p></div>
+        <form id="delivery-form">
+          <fieldset class="delivery-scenarios"><legend>01 / Choose a change</legend>
+            <div class="delivery-radio-grid">
+              <label class="delivery-radio"><input type="radio" name="scenario" value="billing" checked><span><strong>Billing field</strong><small>Contract evolution</small></span></label>
+              <label class="delivery-radio"><input type="radio" name="scenario" value="retry"><span><strong>Retry worker</strong><small>Duplicate delivery</small></span></label>
+              <label class="delivery-radio"><input type="radio" name="scenario" value="permissions"><span><strong>Permissions</strong><small>Tenant boundary</small></span></label>
+            </div>
+          </fieldset>
+          <div class="delivery-request"><label for="delivery-request">Change request label</label><textarea id="delivery-request" name="request" rows="2" maxlength="200" required></textarea><small>Free text labels this fixture; it is not executed or interpreted as code.</small></div>
+          <details class="delivery-plan" open><summary>Inspect plan &amp; scope <span id="delivery-plan-risk"></span></summary><ol id="delivery-plan-list"></ol><div class="delivery-scope" id="delivery-scope"></div></details>
+          <fieldset class="delivery-authority"><legend>02 / Authority &amp; context</legend>
+            <label class="delivery-toggle"><input type="checkbox" name="planApproved" checked><span><strong>Human approved plan</strong><small>Without approval no work begins.</small></span></label>
+            <label class="delivery-toggle"><input type="checkbox" name="sourceFresh"><span><strong>Source snapshot is fresh</strong><small id="delivery-fresh-note">One fixture reference is stale by default.</small></span></label>
+            <label class="delivery-toggle"><input type="checkbox" name="scopeAllowed" checked><span><strong>Work stays in approved scope</strong><small>Outside-scope execution is refused.</small></span></label>
+          </fieldset>
+          <fieldset class="delivery-budget"><legend>03 / Attempt budget</legend><label for="delivery-budget">Synthetic work-unit cap</label><div class="delivery-budget-input"><input type="number" inputmode="numeric" id="delivery-budget" name="budget" min="0" max="99" step="1" value="7" required><div><strong>7 units reach all gates</strong><small>Context 1 · execution 3 · checks 2 · review 1. Each retry gets its own explicit cap.</small></div></div></fieldset>
+          <fieldset class="delivery-test-controls"><legend>04 / Verification &amp; review</legend>
+            <div id="delivery-test-inputs"></div>
+            <label class="delivery-select" for="delivery-review"><span><strong>Independent review</strong><small>Author and reviewer must be different lanes.</small></span><select id="delivery-review" name="review"><option value="approve">Independent accepts</option><option value="changes">Changes requested</option><option value="missing">Review missing</option><option value="same-author">Author accepts own work</option></select></label>
+          </fieldset>
+          <div class="delivery-runbar"><p class="delivery-pending-input" id="delivery-input-status" role="status">Example input rendered.</p><button class="delivery-primary" type="submit" id="delivery-run"><span>Run new attempt</span><span aria-hidden="true">→</span></button></div>
+        </form>
+      </section>
+      <section class="delivery-result" id="delivery-evidence" aria-labelledby="delivery-result-title">
+        <div class="delivery-panel-heading delivery-result-heading"><div><p class="delivery-kicker">OUTPUT / IMMUTABLE INPUT SNAPSHOT</p><h3 id="delivery-result-title">Inspect the verdict.</h3></div><span class="delivery-result-id" id="delivery-result-id">ATTEMPT-001</span></div>
+        <div class="delivery-result-banner" id="delivery-result-banner" data-state="blocked" role="status" aria-live="polite"></div>
+        <div class="delivery-remediation" id="delivery-remediation" hidden></div>
+        <div class="delivery-decision" id="delivery-decision" hidden></div>
+        <div class="delivery-ledger" id="delivery-ledger" aria-label="Synthetic work-unit ledger"></div>
+        <div class="delivery-tabs" role="tablist" aria-label="Attempt details">
+          <button type="button" role="tab" id="delivery-tab-trace" aria-selected="true" aria-controls="delivery-panel-trace">Run trace</button>
+          <button type="button" role="tab" id="delivery-tab-proof" aria-selected="false" aria-controls="delivery-panel-proof" tabindex="-1">Evidence</button>
+          <button type="button" role="tab" id="delivery-tab-json" aria-selected="false" aria-controls="delivery-panel-json" tabindex="-1">Receipt JSON</button>
+        </div>
+        <div class="delivery-tab-panel" id="delivery-panel-trace" role="tabpanel" aria-labelledby="delivery-tab-trace"><ol class="delivery-event-trace" id="delivery-trace"></ol></div>
+        <div class="delivery-tab-panel" id="delivery-panel-proof" role="tabpanel" aria-labelledby="delivery-tab-proof" hidden><div id="delivery-proof"></div></div>
+        <div class="delivery-tab-panel" id="delivery-panel-json" role="tabpanel" aria-labelledby="delivery-tab-json" hidden>
+          <p class="delivery-json-note">This exact JSON is generated by the fixture engine. It is inspectable and reproducible, not cryptographically signed.</p>
+          <div class="delivery-export"><button type="button" class="delivery-secondary" id="delivery-copy">Copy receipt</button><button type="button" class="delivery-secondary" id="delivery-download">Download JSON</button></div>
+          <p id="delivery-export-status" role="status" class="delivery-export-status"></p>
+          <pre class="delivery-json" id="delivery-json" tabindex="0" aria-label="Selected attempt evidence JSON"><code></code></pre>
+        </div>
+        <div class="delivery-receipt-foot"><span>Fixture evaluation only. No production state changes.</span><button type="button" class="delivery-link-button" id="delivery-load">Load selected inputs</button></div>
+      </section>
+    </div>
+    <section class="delivery-history" aria-labelledby="delivery-history-title">
+      <div class="delivery-history-heading"><div><p class="delivery-kicker">SESSION / DETERMINISTIC RUN HISTORY</p><h3 id="delivery-history-title">Every attempt is accountable.</h3><p>Inspect older receipts, load their input snapshots and create a linked retry. The session stays in this tab.</p></div><button type="button" class="delivery-secondary" id="delivery-export-history">Export session JSON</button></div>
+      <div id="delivery-history-list"></div>
+      <p class="delivery-history-total" id="delivery-history-total"></p>
+    </section>
+  </div>
+</div>
+<noscript><section class="shell delivery-noscript"><h2>This exhibit runs in your browser.</h2><p>JavaScript is required to change the fixtures and compute a receipt. The simulator does not call an API or write repository files. Its method is documented below.</p></section></noscript>
+<section class="shell section delivery-method" id="delivery-method">
+  <div class="section-head"><div><p class="eyebrow">METHOD / WHAT THIS PROVES</p><h2>A passing label is not the same as <em>passing evidence.</em></h2><p>All decisions in the lab come from deterministic, pure functions and an explicit fixture. Every retry is a new attempt with a new budget ledger; earlier snapshots remain inspectable.</p></div></div>
+  <div class="delivery-method-grid"><article><p class="eyebrow">01 / CLOSED BY DEFAULT</p><h3>Missing is not passing.</h3><p>Unknown or omitted plan, freshness, scope, check, or review states fail closed. Later stages cannot be evaluated after a block.</p></article><article><p class="eyebrow">02 / BOUNDED WORK</p><h3>Spend is authorized first.</h3><p>The engine charges each simulated step before allocating it. Attempts never exceed their cap; no currency or real operational measurements are implied.</p></article><article><p class="eyebrow">03 / HUMAN AUTHORITY</p><h3>Approval stays separate.</h3><p>Even a green simulated artifact needs a separate human decision. Approving a ready attempt records a receipt; it does not merge or change source code.</p></article></div>
+  <div class="delivery-method-links"><a class="textlink" href="/lab/delivery/delivery-engine.js">Inspect the client-side engine ↗</a><a class="textlink" href="/work/agent-engineering/">Read the engineering architecture case study ↗</a><a class="textlink" href="/writing/the-agent-that-cannot-merge.html">Read about authority boundaries ↗</a></div>
+</section>
+</main><footer class="site-footer"><div class="shell footer-grid"><div><span class="eyebrow">VIMOX SHAH / AHMEDABAD, INDIA</span><h2>Make the next change <em>easier to trust.</em></h2><p>Engineering systems, developer tools and the evidence to reason about them.</p></div><div class="footer-links"><a href="https://github.com/vimoxshah">GitHub ↗</a><a href="https://www.linkedin.com/in/vimoxshah/">LinkedIn ↗</a><a href="https://x.com/Vimox_shah">X ↗</a><a href="mailto:vmoksh.shah179@gmail.com">Email ↗</a></div><div class="site-meta"><span>Self-hosted type. No tracking. Static by design.</span><a href="/archive.html">Previous portfolio archive</a><a href="/about/#evidence">Evidence &amp; limitations</a><a href="/rss.xml">RSS feed</a></div></div></footer></body></html>

@@ -1,25 +1,28 @@
-# vimoxshah.github.io
+# Vimox Shah · Engineering Observatory
 
-Personal site of Vimox Shah. Static pages, no build step to view; three small scripts to keep it honest.
+A static personal engineering portfolio for agent infrastructure, developer tools and technical leadership. The site uses self-hosted Space Grotesk, DM Sans and monospace type, a graphite/chartreuse identity, and progressively enhanced interactions. The public case studies distinguish individual and team contributions; demonstrations are synthetic and don't access repositories or model APIs.
 
-- `index.html` — the page. `styles.css` — one token system, two registers (night for the theater, paper for reading). `site.js` — the behaviour layer: the hue picker, the constellation, the terminal that replays real captures, the scroll story, the reveals, the dock and the facts panel. Everything degrades: no JavaScript, reduced motion and coarse pointers all get a complete page.
-- `writing/*.md` — essays in Markdown. `python3 writing/build.py` renders them to HTML with the site layout (stdlib only).
-- `fonts/` — Inter, JetBrains Mono and Instrument Serif, self-hosted under the OFL, so nothing loads from a third party. `vendor/` — GSAP 3.13 + ScrollTrigger, optional; the page works without them.
-- `img/og.png` — the share image, drawn by `node build/og.mjs` from the same tokens the page wears. No numbers on it: an image cannot be rewritten by the facts script, so a number on it is a number that will be wrong one day.
+## Routes
 
-## The numbers are generated, not typed
+- `/` — portfolio, personal introduction, six-gate interactive evidence instrument.
+- `/work/` — five case studies: agent engineering platform, TokenFlow, Clockwork, Shipmnts and the Heroku-to-AWS migration.
+- `/lab/` and `/lab/delivery/` — interactive evidence lab with three fictional scenarios, linked attempts, independent checks, explicit human decisions and JSON receipts.
+- `/writing/` — eleven searchable essays. The original three article URLs and essay bodies remain intact. Eight notes are adapted for public use without employer-specific measurements and identifiers.
+- `/about/`, `/now/`, `/contact/`, `/hire/` — background, contact and hiring information.
+- `/archive.html` — original portfolio snapshot, excluded from indexing. Three older preview routes redirect to neutral agent terminology.
 
-`node build/facts.mjs` reads GitHub and the npm registry and compares every `<span data-fact="…">` on the page with its source; `--write` rewrites the page, `facts.json` and `facts.js` (the dock stamp opens that record). A new number on the page means a new fact in the script, never a typed digit. The one exception is the `RESUME` block: three career facts no API serves (services migrated, effort cut at a previous employer, certifications), typed once in the script with the résumé's date and labelled as such in the panel. The résumé itself is not hosted here.
+## Develop and verify
 
-The hero terminal replays commands captured by running them; each excerpt says how many lines were left out.
+The static HTML, CSS and JavaScript are canonical source; GitHub Pages serves them directly. Do not rerun the earlier prototype generators (`build/observatory.py` or `writing/build.py`) over the current files; retained historical tools are for reproduction of earlier revisions.
 
-## Before anything ships
-
+```sh
+python3 build/observatory-qa.py
+node --test build/delivery-engine.test.mjs
+node --check hero-evidence.js
+node --check writing/filter.js
+python3 -m http.server 4875
 ```
-node build/facts.mjs --write   # every number matches its source; stamp updated
-python3 writing/build.py       # essays rebuilt
-node build/qa.mjs              # 6 viewports: console errors, overflow, hrefs, media, contrast, reduced motion
-node build/og.mjs              # share image, if the headline changed
-```
 
-`qa.mjs` and `og.mjs` need Playwright and a Chrome; set `GENEA_PLAYWRIGHT_MODULES` to a `node_modules` that has `playwright` if it is not on the path. Preview with `python3 -m http.server` from the repo root.
+The independent review checked 26 active/404 routes at 360, 390, 768, and 1280 CSS pixel widths, 25,920 deterministic gate combinations, and the deployed private preview's files and redirects. These checks do not constitute a full accessibility certification or real-device performance benchmark.
+
+The previous public project sites, npm commands, screenshots, original essays and root section anchors remain accessible. The original legacy build scripts and archived fact receipts are retained. Production Pages uses the same GitHub Pages URL with canonical metadata, sitemap, RSS and a consistent social sharing card.

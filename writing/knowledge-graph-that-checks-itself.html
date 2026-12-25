@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="paper">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,31 +12,18 @@
 <meta property="og:title" content="How I made a knowledge graph that checks itself">
 <meta property="og:description" content="Structural answers about an entire microservice fleet come back in milliseconds, and each one can re-check itself against live source before anyone acts on it.">
 <meta property="og:url" content="https://vimoxshah.github.io/writing/knowledge-graph-that-checks-itself.html">
-<meta property="og:image" content="https://vimoxshah.github.io/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image" content="https://vimoxshah.github.io/img/observatory-og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@Vimox_shah">
-<meta name="theme-color" content="#F4EFE6">
-<link rel="stylesheet" href="../styles.css?v=5">
-<script>try { var h = localStorage.getItem('vs_hue'); if (h) document.documentElement.setAttribute('data-hue', h); } catch (e) {}</script>
+<meta name="theme-color" content="#111512">
+<link rel="stylesheet" href="../observatory.css?v=3">
+<script src="../observatory.js?v=1" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"How I made a knowledge graph that checks itself","description":"Structural answers about an entire microservice fleet come back in milliseconds, and each one can re-check itself against live source before anyone acts on it.","datePublished":"2026-08-30","author":{"@type":"Person","name":"Vimox Shah","url":"https://vimoxshah.github.io/"},"url":"https://vimoxshah.github.io/writing/knowledge-graph-that-checks-itself.html"}
 </script>
 </head>
-<body class="paper">
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header paper">
-  <div class="wrap">
-    <a class="mark" href="../">vimox<b>.</b>shah</a>
-    <nav class="nav" aria-label="Sections">
-      <a href="../#work">Work</a>
-      <a href="../#open-source">Tools</a>
-      <a href="../#principles">Principles</a>
-      <a href="../#writing">Writing</a>
-      <a href="../#now">Now</a>
-    </nav>
-    <div class="nav-right"><a class="nav-cta" href="../#hire">Hire me →</a></div>
-  </div>
-</header>
+<body>
+<a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="shell navline"><a class="brand" href="/" aria-label="Vimox Shah, home"><span class="brand-mark" aria-hidden="true">VS<span>.</span></span><span>Vimox Shah<small>ENGINEERING OBSERVATORY</small></span></a><nav class="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/work/">Work</a><a href="/lab/">Lab</a><a href="/writing/" aria-current="page">Writing</a><a href="/about/">About</a><a href="/now/">Now</a></nav><a class="contact-nav" href="/contact/">Get in touch</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-navigation" hidden>Menu <span aria-hidden="true">+</span></button></div><nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation"><a href="/">Home</a><a href="/work/">Work</a><a href="/lab/">Lab</a><a href="/writing/" aria-current="page">Writing</a><a href="/about/">About</a><a href="/now/">Now</a><a href="/contact/">Contact</a></nav></header>
 <main class="article" id="main">
   <p class="eyebrow">Writing · 2026-08-30</p>
   <h1>How I made a knowledge graph that checks itself</h1>
@@ -68,21 +55,8 @@ ios-app / CredentialDTO.card     Models/CredentialDTO.swift         STALE: field
     <p>Here is what I cannot claim. This runs in one organization. My engineering team uses it daily, and that is the whole of the evidence. There are no outside deployments and no formal benchmark against a retrieval baseline. I have latency numbers and reproducibility, not a controlled study, and one team's habit is not a result.</p>
     <p>What is still unsolved: verification proves the graph matches the source, and nothing in it proves the source is right.</p>
   </div>
-  <a class="back" href="../#writing">← All writing</a>
+  <a class="back" href="/writing/">← All writing</a>
 </main>
-<footer>
-  <div class="wrap">
-    <span>Vimox Shah · Ahmedabad, India</span>
-    <span class="mono">Static pages, no build step. Fonts self-hosted.</span>
-  </div>
-</footer>
-<script>
-// The hue picked on the home page carries into the essays.
-(function () {
-  var H = {copper:['#E0803F','#F09A5E','224,128,63','#9E3E1B','158,62,27'],sage:['#8FBF9F','#A9D4B5','143,191,159','#2F6B45','47,107,69'],amber:['#F2B84B','#F7CB74','242,184,75','#7A5A0F','122,90,15'],ice:['#7FB0FF','#A3C6FF','127,176,255','#2D56B8','45,86,184'],lilac:['#C4B2F2','#D8CCF7','196,178,242','#5A3E9E','90,62,158']};
-  var id = document.documentElement.getAttribute('data-hue'), v = H[id]; if (!v) return;
-  var s = document.documentElement.style; s.setProperty('--accent', v[0]); s.setProperty('--accent-2', v[1]); s.setProperty('--accent-rgb', v[2]); s.setProperty('--accent-paper', v[3]); s.setProperty('--accent-paper-rgb', v[4]);
-})();
-</script>
+<footer class="site-footer"><div class="shell footer-grid"><div><p class="eyebrow">VIMOX SHAH / FIELD NOTES</p><h2>More from the <em>observatory.</em></h2><p>Engineering systems, developer tools and the evidence to reason about them.</p></div><div class="footer-links"><a href="/writing/">All writing</a><a href="/work/">Selected work</a><a href="/lab/">Engineering lab</a><a href="/contact/">Contact</a></div><div class="site-meta"><span>Self-hosted type. No tracking. Static by design.</span><a href="/archive.html">Previous portfolio archive</a><a href="/about/#evidence">Evidence &amp; limitations</a></div></div></footer>
 </body>
 </html>

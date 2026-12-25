@@ -2,7 +2,7 @@
 // facts.mjs — the one script that owns every number on the page.
 //
 //   node build/facts.mjs            report: ok / DRIFT / MISSING per fact, exit 1 on drift
-//   node build/facts.mjs --write    rewrite index.html spans + the stamp, write facts.json + facts.js
+//   node build/facts.mjs --write    rewrite archive.html spans + the stamp, write facts.json + facts.js
 //
 // It reads GitHub (repos, releases, one README, one JSON file) and the npm
 // registry, never a typed value — with one dated exception: RESUME holds the
@@ -79,7 +79,7 @@ fact('gcp_certs', 4, `${RESUME.label}: "Google Cloud Architect track (4 certs)"`
 fact('stamp', today, 'the day this script last ran');
 
 // ── compare with the page, rewrite on --write ─────────────────────────────
-const page = join(ROOT, 'index.html');
+const page = join(ROOT, 'archive.html');
 let html = readFileSync(page, 'utf8');
 let drift = 0, missing = 0;
 for (const f of facts) {
@@ -98,7 +98,7 @@ if (WRITE) {
   const report = { date: today, facts, drift, missing, gates: ['node build/facts.mjs (this report)', 'node build/qa.mjs (6 viewports: console, overflow, hrefs, media, contrast, reduced motion)', 'node build/og.mjs (the share image, no numbers on it)', 'python3 writing/build.py (essays rendered from Markdown)'] };
   writeFileSync(join(ROOT, 'facts.json'), JSON.stringify(report, null, 2) + '\n');
   writeFileSync(join(ROOT, 'facts.js'), '/* written by build/facts.mjs — do not hand-edit */\nwindow.FACTS = ' + JSON.stringify(report) + ';\n');
-  console.log(`\nwrote index.html (stamp ${today}), facts.json, facts.js — ${facts.length} facts, ${drift} rewritten, ${missing} missing`);
+  console.log(`\nwrote archive.html (stamp ${today}), facts.json, facts.js — ${facts.length} facts, ${drift} rewritten, ${missing} missing`);
 } else {
   console.log(`\n${facts.length} facts · ${drift} drift · ${missing} missing${drift || missing ? '  → run with --write' : ''}`);
   if (drift || missing) process.exit(1);

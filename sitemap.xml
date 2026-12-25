@@ -1,7 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://vimoxshah.github.io/</loc><lastmod>2026-09-04</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://vimoxshah.github.io/writing/knowledge-graph-that-checks-itself.html</loc><lastmod>2026-09-04</lastmod></url>
-  <url><loc>https://vimoxshah.github.io/writing/mcp-surface-under-the-attention-ceiling.html</loc><lastmod>2026-09-04</lastmod></url>
-  <url><loc>https://vimoxshah.github.io/writing/the-agent-that-cannot-merge.html</loc><lastmod>2026-09-04</lastmod></url>
+  <url><loc>https://vimoxshah.github.io/</loc></url>
+  <url><loc>https://vimoxshah.github.io/work/</loc></url>
+  <url><loc>https://vimoxshah.github.io/lab/</loc></url>
+  <url><loc>https://vimoxshah.github.io/lab/delivery/</loc></url>
+  <url><loc>https://vimoxshah.github.io/writing/</loc></url>
+  <url><loc>https://vimoxshah.github.io/about/</loc></url>
+  <url><loc>https://vimoxshah.github.io/now/</loc></url>
+  <url><loc>https://vimoxshah.github.io/contact/</loc></url>
+  <url><loc>https://vimoxshah.github.io/hire/</loc></url>
+  <url><loc>https://vimoxshah.github.io/work/agent-engineering/</loc></url>
+  <url><loc>https://vimoxshah.github.io/work/tokenflow/</loc></url>
+  <url><loc>https://vimoxshah.github.io/work/clockwork/</loc></url>
+  <url><loc>https://vimoxshah.github.io/work/shipmnts/</loc></url>
+  <url><loc>https://vimoxshah.github.io/work/aws-migration/</loc></url>
+  <url><loc>https://vimoxshah.github.io/writing/knowledge-graph-that-checks-itself.html</loc></url>
+  <url><loc>https://vimoxshah.github.io/writing/mcp-surface-under-the-attention-ceiling.html</loc></url>
+  <url><loc>https://vimoxshah.github.io/writing/the-agent-that-cannot-merge.html</loc></url>
+  <url><loc>https://vimoxshah.github.io/writing/a-map-instead-of-a-search-box.html</loc></url>
+  <url><loc>https://vimoxshah.github.io/writing/the-rules-our-agents-never-read.html</loc></url>
+  <url><loc>https://vimoxshah.github.io/writing/when-a-green-check-means-nothing.html</loc></url>
+  <url><loc>https://vimoxshah.github.io/writing/how-agents-remember.html</loc></url>
+  <url><loc>https://vimoxshah.github.io/writing/how-we-measure-agent-work.html</loc></url>
+  <url><loc>https://vimoxshah.github.io/writing/you-cannot-guard-an-agent-by-reading-its-commands.html</loc></url>
+  <url><loc>https://vimoxshah.github.io/writing/we-let-the-loop-run.html</loc></url>
+  <url><loc>https://vimoxshah.github.io/writing/every-number-has-a-source.html</loc></url>
 </urlset>
