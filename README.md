@@ -1,25 +1,36 @@
-# vimoxshah.github.io
+# Vimox Shah · Engineering Observatory
 
-Personal site of Vimox Shah. Static pages, no build step to view; three small scripts to keep it honest.
+A static, evidence-led personal site. The current home page gives the recruiter a short introduction, and the observatory exposes the mechanisms, public artifacts, engineering decisions and their limits.
 
-- `index.html` — the page. `styles.css` — one token system, two registers (night for the theater, paper for reading). `site.js` — the behaviour layer: the hue picker, the constellation, the terminal that replays real captures, the scroll story, the reveals, the dock and the facts panel. Everything degrades: no JavaScript, reduced motion and coarse pointers all get a complete page.
-- `writing/*.md` — essays in Markdown. `python3 writing/build.py` renders them to HTML with the site layout (stdlib only).
-- `fonts/` — Inter, JetBrains Mono and Instrument Serif, self-hosted under the OFL, so nothing loads from a third party. `vendor/` — GSAP 3.13 + ScrollTrigger, optional; the page works without them.
-- `img/og.png` — the share image, drawn by `node build/og.mjs` from the same tokens the page wears. No numbers on it: an image cannot be rewritten by the facts script, so a number on it is a number that will be wrong one day.
+## Routes
 
-## The numbers are generated, not typed
+- `/` — homepage with the fictional four-stage agent-delivery exhibit, featured work, principles, open-source inventory, writing and contact; all previous section anchors remain.
+- `/work/` and five case-study routes — GDK architecture, TokenFlow, Clockwork, Shipmnts and the Heroku-to-AWS migration.
+- `/lab/` — interactive exhibit with explicit context, execution and evidence, no live model or internal data.
+- `/writing/` — essay index; all original article URLs and text preserved, with restyled shells.
+- `/about/`, `/now/`, `/contact/` — background, current interests and contact.
+- `/archive.html` — dated previous portfolio including its full detail, previous terminal captures, project cards and fact receipts. Not indexed in the new sitemap.
 
-`node build/facts.mjs` reads GitHub and the npm registry and compares every `<span data-fact="…">` on the page with its source; `--write` rewrites the page, `facts.json` and `facts.js` (the dock stamp opens that record). A new number on the page means a new fact in the script, never a typed digit. The one exception is the `RESUME` block: three career facts no API serves (services migrated, effort cut at a previous employer, certifications), typed once in the script with the résumé's date and labelled as such in the panel. The résumé itself is not hosted here.
+No new runtime dependencies, accounts, trackers or remote fonts. Existing public project sites, GitHub links, npm commands, screenshots, essays and legacy anchors are preserved. The example illustration is synthetic. Public repo visibility was checked December 25, 2026; versions are linked to source rather than printed as live facts. Historical metrics remain in the dated archive with source provenance.
 
-The hero terminal replays commands captured by running them; each excerpt says how many lines were left out.
+## Build and test
 
-## Before anything ships
-
+```sh
+python3 build/observatory.py       # generate the 12 new static routes + sitemap
+python3 writing/build.py          # render original essays with Observatory shell
+python3 build/observatory-qa.py    # links, local assets, IDs, headings, preserved essay bodies
+node --check observatory.js        # syntax
+node build/observatory-browser.mjs # optional Playwright QA at 4 widths + interaction checks
 ```
-node build/facts.mjs --write   # every number matches its source; stamp updated
-python3 writing/build.py       # essays rebuilt
-node build/qa.mjs              # 6 viewports: console errors, overflow, hrefs, media, contrast, reduced motion
-node build/og.mjs              # share image, if the headline changed
+
+The browser check requires a usable installed Chromium/Chrome and Playwright. Set `GENEA_PLAYWRIGHT_MODULES` or `GENEA_BROWSER` where needed. Browser screenshots are ignored by Git. The new Open Graph card uses `img/observatory-og.svg` and a generated 1200 × 630 PNG.
+
+The previous portfolio's legacy `build/facts.mjs` now targets its archive page; avoid running `--write` if preserving the historical September 2026 snapshot. The prior browser gate `build/qa.mjs` targets the archived home page, and `build/og.mjs` retains its old share image.
+
+Preview locally from the repository root:
+
+```sh
+python3 -m http.server 4875
 ```
 
-`qa.mjs` and `og.mjs` need Playwright and a Chrome; set `GENEA_PLAYWRIGHT_MODULES` to a `node_modules` that has `playwright` if it is not on the path. Preview with `python3 -m http.server` from the repo root.
+Then open `http://localhost:4875/`. Hosting on GitHub Pages needs no build step.

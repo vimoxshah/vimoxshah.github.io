@@ -2,3 +2,5 @@
 .genea/
 node_modules/
 build/shots/
+build/observatory-shots/
+build/observatory-browser.log

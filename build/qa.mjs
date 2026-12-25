@@ -12,11 +12,11 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
 const OUT = join(HERE, 'shots'); mkdirSync(OUT, { recursive: true });
 const QUICK = process.argv.includes('--quick');
-const PAGES = ['index.html', 'writing/knowledge-graph-that-checks-itself.html', '404.html'];
+const PAGES = ['archive.html', 'writing/knowledge-graph-that-checks-itself.html', '404.html'];
 const VPS = QUICK ? [[1440, 900], [390, 844]] : [[1440, 900], [1280, 800], [1024, 768], [768, 1024], [390, 844], [360, 800]];
 const MIME = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', json: 'application/json', png: 'image/png', jpg: 'image/jpeg', gif: 'image/gif', svg: 'image/svg+xml', woff2: 'font/woff2', ico: 'image/x-icon', xml: 'application/xml', txt: 'text/plain' };
 const server = createServer((req, res) => {
-  let p = decodeURIComponent(req.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
+  let p = decodeURIComponent(req.url.split('?')[0]); if (p.endsWith('/')) p += 'archive.html';
   let file = join(ROOT, p), status = 200;
   if (!existsSync(file)) { file = join(ROOT, '404.html'); status = 404; }
   res.writeHead(status, { 'content-type': MIME[file.split('.').pop()] || 'application/octet-stream' });
@@ -45,7 +45,7 @@ const ratio = (a, b) => { const la = lum(...a), lb = lum(...b); return (Math.max
 const b = await launch({ args: ['--use-gl=angle', '--use-angle=swiftshader'] });
 const titles = new Map();
 for (const f of PAGES) for (const [w, h] of VPS) {
-  if (f !== 'index.html' && ![1440, 390].includes(w)) continue;
+  if (f !== 'archive.html' && ![1440, 390].includes(w)) continue;
   const label = `${f} @ ${w}×${h}`;
   console.log('\n' + label);
   const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
@@ -93,14 +93,14 @@ for (const f of PAGES) for (const [w, h] of VPS) {
   });
   const bad = con.filter(c => { const need = (c.size >= 24 || (c.size >= 18.66 && c.bold)) ? 3 : 4.5; return ratio(c.fg, c.bg) < need; }).map(c => `${c.sel} "${c.t}" ${ratio(c.fg, c.bg).toFixed(2)}:1 (${c.size}px)`);
   ok(`contrast ≥ 4.5:1 / 3:1 large (${con.length} texts)`, !bad.length, bad.slice(0, 4).join(' | '));
-  if (f === 'index.html') {
+  if (f === 'archive.html') {
     const qa = await p.evaluate(() => window.__siteQA ? window.__siteQA() : null);
     ok('site.js booted (dock, facts, 3 tabs)', qa && qa.dock && qa.facts && qa.tabs === 3, JSON.stringify(qa));
   }
   const slug = f.replace(/[\/.]/g, '_');
   await p.screenshot({ path: join(OUT, `${slug}-${w}.png`) });
   // full-page mode reflows a vh-based layout under itself; frames at real scroll offsets are the honest whole-page record
-  if (f === 'index.html' && (w === 1440 || w === 390)) {
+  if (f === 'archive.html' && (w === 1440 || w === 390)) {
     const dir = join(OUT, `frames-${w}`); mkdirSync(dir, { recursive: true });
     const H = await p.evaluate(() => document.documentElement.scrollHeight);
     for (let i = 0, y = 0; y < H && i < 40; i++, y += Math.round(h * .92)) {
@@ -116,9 +116,9 @@ for (const f of PAGES) for (const [w, h] of VPS) {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await ctx.newPage(); const errors = [];
   p.on('pageerror', e => errors.push(String(e.message || e)));
-  await p.goto(url('index.html'), { waitUntil: 'load' }); await p.waitForTimeout(3200);
+  await p.goto(url('archive.html'), { waitUntil: 'load' }); await p.waitForTimeout(3200);
   const vis = await p.evaluate(() => ({ h1: getComputedStyle(document.querySelector('.hero h1')).opacity, words: document.querySelectorAll('.hero h1 .gw').length, tc: (document.querySelector('.term .tc') || {}).textContent || '', gsap: document.documentElement.classList.contains('gsap-on') }));
-  console.log('\nindex.html @ 1440×900, motion on');
+  console.log('\narchive.html @ 1440×900, motion on');
   ok('no page errors with motion on', !errors.length, errors.slice(0, 2).join(' | '));
   ok('GSAP choreography ran and landed', vis.gsap && vis.words > 5 && +vis.h1 === 1, JSON.stringify(vis));
   ok('deck typed a real command', /npx @vimoxshah\/skills --help/.test(vis.tc), vis.tc);
@@ -127,7 +127,7 @@ for (const f of PAGES) for (const [w, h] of VPS) {
   const stuck = await p.evaluate(() => [...document.querySelectorAll('.reveal')].filter(el => el.getBoundingClientRect().top < innerHeight && getComputedStyle(el).visibility === 'hidden').length);
   ok('no reveal stuck hidden after a scroll', stuck === 0, stuck + ' hidden');
   await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(400);
-  await p.screenshot({ path: join(OUT, 'index_html-1440-motion.png') });
+  await p.screenshot({ path: join(OUT, 'archive_html-1440-motion.png') });
   await ctx.close();
 }
 await b.close(); server.close();
